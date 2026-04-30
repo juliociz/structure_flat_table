@@ -1,0 +1,101 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Inter, Segoe UI, Arial",
+    "fontSize": "14px",
+    "primaryColor": "#E0E7FF",
+    "primaryTextColor": "#1F2937",
+    "primaryBorderColor": "#818CF8",
+    "lineColor": "#CBD5E1",
+    "tertiaryColor": "#F8FAFC",
+    "sectionBkgColor": "#F8FAFC",
+    "altSectionBkgColor": "#F1F5F9",
+    "gridColor": "#E5E7EB",
+    "taskBkgColor": "#E0E7FF",
+    "taskTextColor": "#111827",
+    "taskBorderColor": "#818CF8",
+    "activeTaskBkgColor": "#DBEAFE",
+    "activeTaskBorderColor": "#60A5FA",
+    "doneTaskBkgColor": "#DCFCE7",
+    "doneTaskBorderColor": "#22C55E",
+    "critBkgColor": "#FEE2E2",
+    "critBorderColor": "#EF4444",
+    "todayLineColor": "#F97316"
+  },
+  "gantt": {
+    "topPadding": 35,
+    "leftPadding": 180,
+    "barHeight": 24,
+    "barGap": 8,
+    "fontSize": 14,
+    "sectionFontSize": 16,
+    "gridLineStartPadding": 40,
+    "numberSectionStyles": 4
+  }
+}}%%
+
+gantt
+    title Beyond Flat Tables: Does Structure Matter? — Project Schedule
+    dateFormat  YYYY-MM-DD
+    axisFormat  %m/%d
+    excludes    weekends
+
+    section Week 1 · Kickoff & Setup
+    Kickoff meeting                     :milestone, m0, 2026-04-30, 1d
+    Create GitHub repo                  :a1, 2026-04-30, 1d
+    Team roles & workflow               :a2, 2026-04-30, 2d
+    Branch / PR rules                   :a3, 2026-05-01, 1d
+    Read brief & RelBench overview      :a4, 2026-05-01, 3d
+    Shortlist tasks / datasets          :a5, 2026-05-04, 1d
+
+    section Week 2 · Literature & Planning
+    Read RDL paper                      :b1, 2026-05-05, 3d
+    Read RelBench paper / docs          :b2, 2026-05-05, 3d
+    Summarize related work              :b3, 2026-05-07, 3d
+    Finalize research questions         :b4, 2026-05-08, 2d
+    Select datasets / tasks             :b5, 2026-05-08, 2d
+    Discuss baseline & GNN directions   :b6, 2026-05-09, 2d
+    Draft experiment plan               :b7, 2026-05-11, 1d
+    Plan ready                          :milestone, m1, 2026-05-11, 1d
+
+    section Week 3 · Data & Pipeline
+    Environment setup                   :c1, 2026-05-12, 3d
+    Explore RelBench datasets           :c2, 2026-05-13, 4d
+    Build data pipeline                 :c3, 2026-05-15, 3d
+    Pipeline ready                      :milestone, m2, 2026-05-18, 1d
+
+    section Week 4–Mid Week 5 · Baseline
+    Decide baseline design              :d1, 2026-05-19, 2d
+    Implement baseline prototype        :d2, 2026-05-21, 4d
+    Run on small tasks                  :d3, 2026-05-25, 3d
+    Baseline ready                      :milestone, m3, 2026-05-28, 1d
+
+    section Mid Week 5–Week 6 · GNN / RDL
+    Study GNN / RDL options             :e1, 2026-05-26, 3d
+    Decide graph / model direction      :e2, 2026-05-28, 3d
+    Implement GNN prototype             :e3, 2026-06-02, 4d
+    Run on one small task               :e4, 2026-06-05, 2d
+    GNN ready                           :milestone, m4, 2026-06-08, 1d
+
+    section Week 7 · Main Experiments
+    Refine implementations              :f1, 2026-06-09, 3d
+    First round experiments             :f2, 2026-06-11, 4d
+    Preliminary results                 :milestone, m5, 2026-06-15, 1d
+
+    section Week 8 · Extra Experiments & Analysis
+    Plan ablations / comparisons        :g1, 2026-06-16, 2d
+    Run extra experiments               :g2, 2026-06-18, 3d
+    Organize result tables              :g3, 2026-06-19, 2d
+    Extra results ready                 :milestone, m6, 2026-06-22, 1d
+
+    section Week 9 · Report & Slides
+    Analyze findings                    :h1, 2026-06-23, 2d
+    Create figures                      :h2, 2026-06-24, 2d
+    Write final report                  :h3, 2026-06-23, 4d
+    Prepare slides                      :h4, 2026-06-25, 3d
+    Review & rehearsal                  :h5, 2026-06-28, 2d
+    Draft ready                         :milestone, m7, 2026-06-29, 1d
+
+    section Final Submission
+    Final check                         :i1, 2026-06-30, 1d
+    Submit                              :milestone, m8, 2026-06-30, 1d
