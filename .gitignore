@@ -190,4 +190,6 @@ cython_debug/
 # PyPI configuration file
 .pypirc
 
+notebooks/wandb/
+
 venvnatalia/
