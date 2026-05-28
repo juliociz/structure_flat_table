@@ -11,4 +11,18 @@ ruff
 scikit-learn
 tqdm
 typer
+
+# New
+psutil
+wandb
+scipy
+seaborn
+pyarrow
+relbench
+torch
+torch-geometric
+xgboost
+lightgbm
+catboost
+
 -e .
