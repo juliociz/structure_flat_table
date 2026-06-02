@@ -1,6 +1,7 @@
 # beyond-flat-tables
 
 beyond_flat_tables_jules/
+
 ├── notebooks/
 │   └── f1_driver_position_eda.ipynb   ← le notebook EDA de Jules
 ├── beyond_flat_tables/
