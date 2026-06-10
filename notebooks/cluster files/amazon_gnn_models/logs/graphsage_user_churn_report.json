@@ -1,0 +1,58 @@
+{
+    "epochs": [
+        {
+            "epoch": 1,
+            "loss": 0.6836742128265191,
+            "auroc": 0.5780429050468994,
+            "num_samples": 17861
+        },
+        {
+            "epoch": 2,
+            "loss": 0.6415907302827025,
+            "auroc": 0.7155598686386171,
+            "num_samples": 17861
+        },
+        {
+            "epoch": 3,
+            "loss": 0.614571203098446,
+            "auroc": 0.7241344411539127,
+            "num_samples": 17861
+        },
+        {
+            "epoch": 4,
+            "loss": 0.5973712636277695,
+            "auroc": 0.7320381802567163,
+            "num_samples": 17861
+        },
+        {
+            "epoch": 5,
+            "loss": 0.5860282448046111,
+            "auroc": 0.7382613233782342,
+            "num_samples": 17861
+        }
+    ],
+    "config": {
+        "model": "GraphSAGE",
+        "task": "user_churn",
+        "hidden_dim": 64,
+        "num_layers": 2,
+        "epochs": 5,
+        "learning_rate": 0.0005,
+        "batch_size": 2048,
+        "num_neighbors": [
+            10,
+            10
+        ],
+        "top_k_reviews": 10,
+        "window_days": 90
+    },
+    "dataset": {
+        "num_users": 17861,
+        "num_items": 1253,
+        "num_reviews": 24587
+    },
+    "final": {
+        "best_auroc": 0.7382613233782342
+    },
+    "runtime_seconds": 9.87
+}

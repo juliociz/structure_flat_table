@@ -1,0 +1,10 @@
+=== FULL PIPELINE STARTED ===
+Hostname: nodecpu02
+Working directory: /home/infres/nnaranjo-25/churn_project/amazon_flat_models
+Date: Tue Jun  9 20:14:41 CEST 2026
+Environment: base
+Python: /home/infres/nnaranjo-25/miniconda3/bin/python
+=== STEP 1: PREPROCESS ===
+DONE.
+=== STEP 2: ITEM CHURN ===
+[ERROR] item churn failed

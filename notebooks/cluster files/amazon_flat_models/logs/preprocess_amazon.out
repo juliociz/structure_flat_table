@@ -1,0 +1,9 @@
+=== SBATCH STARTED ===
+Hostname: nodecpu02
+Date: Wed Jun 10 11:14:49 CEST 2026
+Environment: base
+Python: /home/infres/nnaranjo-25/miniconda3/bin/python
+Working dir: /home/infres/nnaranjo-25/churn_project/amazon_flat_models
+DONE.
+=== SCRIPT FINISHED ===
+Wed Jun 10 11:16:38 CEST 2026

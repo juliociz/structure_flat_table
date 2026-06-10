@@ -1,0 +1,65 @@
+=== JOB START ===
+Wed Jun 10 20:54:23 CEST 2026
+Hostname: node21
+Python: /home/infres/nnaranjo-25/miniconda3/envs/pyg/bin/python
+Python 3.10.20
+=== GraphSAGE USER ===
+Using device: cuda
+Loading graph...
+=== TIME DEBUG ===
+--- RAW TIMESTAMPS ---
+Min raw: 1199145608019968
+Max raw: 1538092750077952
+--- SCALED TIMESTAMPS (seconds) ---
+Min: 1199145600
+Max: 1538092800
+--- WINDOW INFO ---
+Cutoff: 1538092800
+Window days: 90
+Start window: 1530316800
+End window: 1538092800
+Reviews in window: 25062
+Subgraph sizes (GraphSAGE subgraph):
+ users: 17861
+ reviews: 24587
+ products: 1253
+Training GraphSAGE (USER-CHURN, sampled)...
+[GraphSAGE USER-CHURN] Epoch 1 | Loss=0.6837 | AUROC=0.5780
+[GraphSAGE USER-CHURN] Epoch 2 | Loss=0.6416 | AUROC=0.7156
+[GraphSAGE USER-CHURN] Epoch 3 | Loss=0.6146 | AUROC=0.7241
+[GraphSAGE USER-CHURN] Epoch 4 | Loss=0.5974 | AUROC=0.7320
+[GraphSAGE USER-CHURN] Epoch 5 | Loss=0.5860 | AUROC=0.7383
+
+GraphSAGE report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/graphsage_user_churn_report.json
+Training completed.
+=== GraphSAGE ITEM ===
+Using device: cuda
+Loading graph...
+=== TIME DEBUG ===
+--- RAW TIMESTAMPS ---
+Min raw: 1199145608019968
+Max raw: 1538092750077952
+--- SCALED TIMESTAMPS (seconds) ---
+Min: 1199145600
+Max: 1538092800
+--- WINDOW INFO ---
+Cutoff: 1538092800
+Window days: 90
+Start window: 1530316800
+End window: 1538092800
+Reviews in window: 25062
+Subgraph sizes (GraphSAGE subgraph):
+ users: 17861
+ reviews: 24587
+ products: 1253
+Training GraphSAGE (ITEM-CHURN, sampled)...
+[GraphSAGE ITEM-CHURN] Epoch 1 | Loss=0.6890 | AUROC=0.7109
+[GraphSAGE ITEM-CHURN] Epoch 2 | Loss=0.6703 | AUROC=0.7069
+[GraphSAGE ITEM-CHURN] Epoch 3 | Loss=0.6526 | AUROC=0.6966
+[GraphSAGE ITEM-CHURN] Epoch 4 | Loss=0.6359 | AUROC=0.6715
+[GraphSAGE ITEM-CHURN] Epoch 5 | Loss=0.6200 | AUROC=0.6421
+
+GraphSAGE report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/graphsage_item_churn_report.json
+Training completed.
+=== JOB END ===
+Wed Jun 10 20:54:53 CEST 2026

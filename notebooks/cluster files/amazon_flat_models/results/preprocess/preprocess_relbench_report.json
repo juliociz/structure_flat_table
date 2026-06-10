@@ -1,0 +1,27 @@
+{
+    "merged_shape": [
+        20862040,
+        46
+    ],
+    "target_user_churn_distribution": {
+        "target_user_churn": [
+            0,
+            1
+        ],
+        "count": [
+            14308537,
+            6553503
+        ]
+    },
+    "target_item_churn_distribution": {
+        "target_item_churn": [
+            0,
+            1
+        ],
+        "count": [
+            18367348,
+            2494692
+        ]
+    },
+    "runtime_seconds": 66.83
+}

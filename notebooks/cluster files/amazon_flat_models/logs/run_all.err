@@ -1,0 +1,2 @@
+/var/spool/slurmd/job845881/slurm_script: line 38: 2600401 Killed                  python src/train_item_churn.py
+slurmstepd: error: Detected 1 oom_kill event in StepId=845881.batch. Some of the step tasks have been OOM Killed.

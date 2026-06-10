@@ -1,0 +1,33 @@
+=== STEP 1: Preparing node & edge tables ===
+Data preparation DONE.
+=== STEP 2: Building PyG HeteroData graph ===
+user.x: torch.Size([1850193, 3])
+user.y: torch.Size([1850193])
+product.x: torch.Size([506012, 5])
+product.y: torch.Size([506012])
+Graph saved.
+=== STEP 3: Training GraphSAGE (USER-CHURN, sampled, GPU) ===
+Using device: cuda
+Loading graph...
+Subgraph sizes (GraphSAGE subgraph):
+ users: 301359
+ reviews: 492170
+ products: 56477
+=== STEP 4: Training R-GCN (GPU) ===
+Using device: cuda
+Loading graph...
+Subgraph sizes (inside filter_subgraph):
+ users: 301359
+ reviews: 492170
+ products: 56477
+DEBUG: after filter_subgraph
+ users: 301359
+ reviews: 492170
+ products: 56477
+Training R-GCN for USER-CHURN...
+[R-GCN USER-CHURN] Epoch 1 | Loss=551208.4375 | AUROC=0.5937
+[R-GCN USER-CHURN] Epoch 2 | Loss=348719.2812 | AUROC=0.5920
+[R-GCN USER-CHURN] Epoch 3 | Loss=145920.0625 | AUROC=0.5896
+[R-GCN USER-CHURN] Epoch 4 | Loss=114051.4062 | AUROC=0.5647
+[R-GCN USER-CHURN] Epoch 5 | Loss=153040.0469 | AUROC=0.5611
+=== ALL GNN TASKS COMPLETED ===

@@ -1,0 +1,53 @@
+/home/infres/nnaranjo-25/churn_project/prepare_amazon_gnn.py:47: DeprecationWarning: `pl.count()` is deprecated. Please use `pl.len()` instead.
+(Deprecated in version 0.20.5)
+  pl.count().alias("review_count"),
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'pyg-lib'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/libpyg.so: undefined symbol: _ZNK5torch8autograd4Node4nameEv
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-scatter'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_scatter/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-cluster'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_cluster/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-spline-conv'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_spline_conv/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-sparse'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_sparse/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'pyg-lib'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/libpyg.so: undefined symbol: _ZNK5torch8autograd4Node4nameEv
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-scatter'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_scatter/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-cluster'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_cluster/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-spline-conv'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_spline_conv/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-sparse'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_sparse/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/nn/to_hetero_transformer.py:151: UserWarning: There exist node types ({'user'}) whose representations do not get updated during message passing as they do not occur as destination type in any edge type. This may lead to unexpected behavior.
+  self.validate()
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/churn_project/train_graphsage_user_subgraph.py", line 166, in <module>
+    train_graphsage_user_churn()
+  File "/home/infres/nnaranjo-25/churn_project/train_graphsage_user_subgraph.py", line 110, in train_graphsage_user_churn
+    model = to_hetero(base_model, sub.metadata(), aggr="mean").to(device)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/nn/to_hetero_transformer.py", line 120, in to_hetero
+    return transformer.transform()
+  File "/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/nn/fx.py", line 168, in transform
+    getattr(self, op)(node, node.target, node.name)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/nn/to_hetero_transformer.py", line 321, in call_function
+    args, kwargs = self.map_args_kwargs(node, key)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/nn/to_hetero_transformer.py", line 418, in map_args_kwargs
+    args = tuple(_recurse(v) for v in node.args)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/nn/to_hetero_transformer.py", line 418, in <genexpr>
+    args = tuple(_recurse(v) for v in node.args)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/nn/to_hetero_transformer.py", line 404, in _recurse
+    raise ValueError(f"Cannot generate a graph node '{node}' "
+ValueError: Cannot generate a graph node 'relu' for type 'user' since it does not exist. Please make sure that all node types get updated during message passing.
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'pyg-lib'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/libpyg.so: undefined symbol: _ZNK5torch8autograd4Node4nameEv
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-scatter'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_scatter/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-cluster'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_cluster/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-spline-conv'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_spline_conv/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing
+/home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_geometric/__init__.py:4: UserWarning: An issue occurred while importing 'torch-sparse'. Disabling its usage. Stacktrace: /home/infres/nnaranjo-25/miniconda3/envs/gnn/lib/python3.10/site-packages/torch_sparse/_version_cuda.so: undefined symbol: _ZN5torch3jit17parseSchemaOrNameERKSs
+  import torch_geometric.typing

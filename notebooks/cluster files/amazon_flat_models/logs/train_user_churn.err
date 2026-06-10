@@ -1,0 +1,8 @@
+slurmstepd: error: *** JOB 843490 ON nodecpu01 CANCELLED AT 2026-06-07T23:15:15 ***
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/churn_project/train_user_churn.py", line 244, in <module>
+    print(f"Validation AUROC: {report['validation_summary'][best_name]:.4f}")
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'RF'

@@ -1,0 +1,30 @@
+{
+    "churn": {
+        "cutoff": 1436408640000000,
+        "window_days": 90,
+        "future_window_size": 936501,
+        "user_distribution": {
+            "churn": [
+                0.0,
+                1.0
+            ],
+            "count": [
+                350465,
+                1141326
+            ]
+        },
+        "item_distribution": {
+            "churn": [
+                1.0,
+                0.0
+            ],
+            "count": [
+                229081,
+                164951
+            ]
+        },
+        "user_balance_ratio": 0.3070682697143498,
+        "item_balance_ratio": 0.7200553516005256
+    },
+    "runtime_sec": 6.9
+}

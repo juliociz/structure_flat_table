@@ -1,0 +1,30 @@
+{
+    "shapes": {
+        "users": [
+            1850193,
+            5
+        ],
+        "products": [
+            506012,
+            6
+        ],
+        "reviews": [
+            20862040,
+            8
+        ],
+        "edges_user_review": [
+            20862040,
+            2
+        ],
+        "edges_review_product": [
+            20862040,
+            2
+        ]
+    },
+    "num_nodes": {
+        "user": 1850193,
+        "product": 506012,
+        "review": 20862040
+    },
+    "runtime_seconds": 43.9
+}

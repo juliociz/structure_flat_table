@@ -1,0 +1,127 @@
+==============================================
+=== SBATCH STARTED: PREPARE + BUILD GRAPH ====
+Hostname: nodecpu02
+Start time: Wed Jun 10 20:43:52 CEST 2026
+==============================================
+=== Environment check ===
+Python path: /home/infres/nnaranjo-25/miniconda3/envs/pyg/bin/python
+Python 3.10.20
+Torch: 2.2.0+cu121
+CUDA available: False
+==============================================
+Memory info:
+               total        used        free      shared  buff/cache   available
+Mem:           754Gi        27Gi       680Gi       4.8Mi        50Gi       727Gi
+Swap:           31Gi          0B        31Gi
+==============================================
+==============================================
+=== STEP 1: PREPARE ===
+Wed Jun 10 20:43:55 CEST 2026
+
+=== STEP 1: Loading raw parquet tables ===
+Loaded review:   (20862040, 7)
+Loaded product:  (506012, 6)
+Loaded customer: (1850193, 2)
+
+=== STEP 2: Fixing category column ===
+Converted category list to string
+
+=== STEP 3: Encoding categorical columns ===
+
+=== STEP 4: Adding text-length features ===
+
+=== STEP 5: Computing user aggregates (fixed) ===
+Computed user aggregates: (1815811, 4)
+
+=== STEP 6: Assigning review_id ===
+
+=== STEP 7: Saving node tables ===
+Users saved: (1850193, 5)
+Products saved: (506012, 6)
+Reviews saved: (20862040, 8)
+
+=== STEP 8: Saving edge tables ===
+Edge tables saved
+
+=== STEP 9: Building JSON EDA report ===
+Report saved at: /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/prepare_amazon_gnn_report.json
+
+=== DATA PREPARATION COMPLETED ===
+=== FINISHED PREPARE ===
+Wed Jun 10 20:44:04 CEST 2026
+==============================================
+=== STEP 2: BUILD GRAPH ===
+Wed Jun 10 20:44:04 CEST 2026
+
+=== STEP 1: Loading data ===
+Loaded shapes: (1850193, 5) (506012, 6) (20862040, 8)
+Building features...
+Feature tensors built:
+
+=== STEP 2: CHURN (AUTO FIX) ===
+
+=== CUT-OFF SEARCH ===
+Time range: 1199145600000000 → 1538092800000000
+Window (μs): 7776000000000
+Window (days): 90.0
+
+Trying frac=0.7
+Cutoff: 1436408640000000
+Future window size: 936501
+Valid cutoff found
+
+=== FINAL DECISION ===
+Final cutoff: 1436408640000000
+Final window (days): 90
+Final future window size: 936501
+
+User churn distribution: shape: (2, 2)
+┌───────┬─────────┐
+│ churn ┆ count   │
+│ ---   ┆ ---     │
+│ f32   ┆ u32     │
+╞═══════╪═════════╡
+│ 0.0   ┆ 350465  │
+│ 1.0   ┆ 1141326 │
+└───────┴─────────┘
+User balance ratio: 0.3070682697143498
+
+Item churn distribution: shape: (2, 2)
+┌───────┬────────┐
+│ churn ┆ count  │
+│ ---   ┆ ---    │
+│ f32   ┆ u32    │
+╞═══════╪════════╡
+│ 1.0   ┆ 229081 │
+│ 0.0   ┆ 164951 │
+└───────┴────────┘
+Item balance ratio: 0.7200553516005256
+
+=== EDGES ===
+
+=== GRAPH ===
+HeteroData(
+  user={
+    x=[1850193, 3],
+    y=[1850193],
+  },
+  product={
+    x=[506012, 5],
+    y=[506012],
+  },
+  review={ x=[20862040, 5] },
+  (user, wrote, review)={ edge_index=[2, 20862040] },
+  (review, about, product)={ edge_index=[2, 20862040] },
+  (review, rev_wrote, user)={ edge_index=[2, 20862040] },
+  (product, rev_about, review)={ edge_index=[2, 20862040] }
+)
+
+DONE
+Graph: /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/results/hetero_amazon.pt
+Report: /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/build_graph_report.json
+=== FINISHED BUILD GRAPH ===
+Wed Jun 10 20:44:15 CEST 2026
+==============================================
+=== JOB COMPLETED ===
+End time: Wed Jun 10 20:44:15 CEST 2026
+==============================================
