@@ -3,8 +3,9 @@
 #SBATCH --partition=P100
 #SBATCH --gres=gpu:1
 #SBATCH --time=24:00:00
-#SBATCH --output=/home/nnaranjo-25/churn_project/amazon_gnn_models/logs/rgcn_%j.out
-#SBATCH --error=/home/nnaranjo-25/churn_project/amazon_gnn_models/logs/rgcn_%j.err
+#SBATCH --output=/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/rgcn_%j.out
+#SBATCH --error=//home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/rgcn_%j.err
+
 
 echo "=== JOB START ==="
 date

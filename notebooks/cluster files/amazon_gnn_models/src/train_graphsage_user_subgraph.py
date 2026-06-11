@@ -8,9 +8,8 @@ from torch_geometric.loader import NeighborLoader
 from sklearn.metrics import roc_auc_score
 import numpy as np
 
-
 # ---------------------------------------------------------
-# PATH CONFIGURATION (FIXED)
+# PATH CONFIGURATION
 # ---------------------------------------------------------
 
 CURRENT_DIR = os.path.dirname(__file__)
@@ -27,101 +26,18 @@ REPORT_PATH = os.path.join(REPORT_DIR, "graphsage_user_churn_report.json")
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("Using device:", device)
 
+torch.manual_seed(42)
+np.random.seed(42)
 
 # ---------------------------------------------------------
-# Subgraph filtering (temporal window + top-k reviews per user)
-# ---------------------------------------------------------
-def filter_subgraph(data, window_days=90, top_k=10):
-    window = window_days * 24 * 3600
-
-    # ✅ RAW timestamps
-    ts_raw = data["review"].x[:, 4]
-
-    # ✅ Assume microseconds → convert to seconds
-    ts = ts_raw / 1_000_000
-
-    cutoff_ts = ts.max()
-
-    start_window = cutoff_ts - window
-    end_window = cutoff_ts
-
-    # ✅ DEBUG (to verify your assumption)
-    print("=== TIME DEBUG ===")
-
-    print("--- RAW TIMESTAMPS ---")
-    print("Min raw:", int(ts_raw.min().item()))
-    print("Max raw:", int(ts_raw.max().item()))
-
-    print("--- SCALED TIMESTAMPS (seconds) ---")
-    print("Min:", int(ts.min().item()))
-    print("Max:", int(ts.max().item()))
-
-    print("--- WINDOW INFO ---")
-    print("Cutoff:", int(cutoff_ts))
-    print("Window days:", window_days)
-    print("Start window:", int(start_window))
-    print("End window:", int(end_window))
-
-    mask_rev = (ts >= start_window) & (ts <= end_window)
-    rev_in_window = mask_rev.nonzero(as_tuple=True)[0]
-
-    print("Reviews in window:", rev_in_window.shape[0])
-
-    if rev_in_window.numel() == 0:
-        raise RuntimeError("No reviews found in the selected temporal window.")
-
-    ur = data["user", "wrote", "review"].edge_index.to(device)
-    user_ids = ur[0]
-    review_ids = ur[1]
-
-    mask_edges = torch.isin(review_ids, rev_in_window)
-    user_ids = user_ids[mask_edges]
-    review_ids = review_ids[mask_edges]
-
-    unique_users = torch.unique(user_ids)
-    final_reviews = []
-
-    for u in unique_users:
-        r = review_ids[user_ids == u]
-        if r.numel() > top_k:
-            r = r[:top_k]
-        final_reviews.append(r)
-
-    if len(final_reviews) == 0:
-        raise RuntimeError("No user-review edges after top-k filtering.")
-
-    final_reviews = torch.unique(torch.cat(final_reviews))
-
-    rp = data["review", "about", "product"].edge_index.to(device)
-    prod_raw = rp[1][torch.isin(rp[0], final_reviews)]
-    unique_prods, counts = torch.unique(prod_raw, return_counts=True)
-    prod_idx = unique_prods[counts >= 2]
-
-    user_idx = ur[0][torch.isin(ur[1], final_reviews)].unique()
-
-    sub = data.subgraph({
-        "user": user_idx,
-        "review": final_reviews,
-        "product": prod_idx
-    })
-
-    print("Subgraph sizes (GraphSAGE subgraph):")
-    print(" users:", sub["user"].x.size(0))
-    print(" reviews:", sub["review"].x.size(0))
-    print(" products:", sub["product"].x.size(0))
-
-    return sub
-
-
-# ---------------------------------------------------------
-# Per-node-type encoders
+# Feature Encoder
 # ---------------------------------------------------------
 class HeteroFeatureEncoder(nn.Module):
     def __init__(self):
         super().__init__()
-        self.user_lin = nn.Linear(3, 64)
-        self.product_lin = nn.Linear(5, 64)
-        self.review_lin = nn.Linear(5, 64)
+        self.user_lin = nn.Linear(6, 128)
+        self.product_lin = nn.Linear(8, 128)
+        self.review_lin = nn.Linear(5, 128)
 
     def forward(self, x_dict):
         return {
@@ -132,84 +48,167 @@ class HeteroFeatureEncoder(nn.Module):
 
 
 # ---------------------------------------------------------
-# Base GraphSAGE
+# GraphSAGE Backbone
 # ---------------------------------------------------------
 class GraphSAGEBase(nn.Module):
     def __init__(self, hidden_channels, out_channels):
         super().__init__()
         self.conv1 = SAGEConv(hidden_channels, hidden_channels)
         self.conv2 = SAGEConv(hidden_channels, hidden_channels)
+        self.conv3 = SAGEConv(hidden_channels, hidden_channels)
         self.lin = nn.Linear(hidden_channels, out_channels)
 
     def forward(self, x, edge_index):
         x = self.conv1(x, edge_index).relu()
         x = self.conv2(x, edge_index).relu()
+        x = self.conv3(x, edge_index).relu()
         x = self.lin(x)
         return x
 
 
 # ---------------------------------------------------------
-# USER-CHURN TRAINING
+# TRAIN FUNCTION (USER CHURN)
 # ---------------------------------------------------------
 def train_graphsage_user_churn():
+
     start = time.time()
 
     report = {
-        "epochs": []
+        "meta": {
+            "model_name": "graphsage_user_churn",
+            "timestamp": int(time.time()),
+            "device": str(device),
+            "framework": "PyTorch Geometric",
+            "seed": 42
+        },
+        "config": {},
+        "dataset": {},
+        "splits": {},
+        "training": {"epochs": []},
+        "evaluation": {"val": {}, "test": {}},
+        "diagnostics": {},
+        "runtime": {}
     }
 
     report["config"] = {
         "model": "GraphSAGE",
         "task": "user_churn",
-        "hidden_dim": 64,
-        "num_layers": 2,
-        "epochs": 5,
+        "hidden_dim": 128,
+        "num_layers": 3,
+        "epochs": 15,
         "learning_rate": 5e-4,
         "batch_size": 2048,
-        "num_neighbors": [10, 10],
-        "top_k_reviews": 10,
-        "window_days": 90
+        "num_neighbors": [15, 10],
     }
 
     print("Loading graph...")
-    data = torch.load(GRAPH_PATH, map_location=device, weights_only=False)
+    data = torch.load(GRAPH_PATH, map_location=device)
     data = data.to(device)
 
-    sub = filter_subgraph(data, window_days=90, top_k=10)
+    sub = data  #  NO filtering
 
+    # ---------------------------------------------------------
+    # DATASET INFO
+    # ---------------------------------------------------------
     report["dataset"] = {
         "num_users": int(sub["user"].x.size(0)),
         "num_items": int(sub["product"].x.size(0)),
-        "num_reviews": int(sub["review"].x.size(0))
+        "num_reviews": int(sub["review"].x.size(0)),
     }
+
+    report["splits"] = {
+        "train_size": int(sub["user"].train_mask.sum()),
+        "val_size": int(sub["user"].val_mask.sum()),
+        "test_size": int(sub["user"].test_mask.sum()),
+    }
+
+    y_full = sub["user"].y.cpu().numpy()
+
+    report["dataset"]["label_distribution"] = {
+        "mean": float(y_full.mean()),
+        "counts": {
+            "0": int((y_full == 0).sum()),
+            "1": int((y_full == 1).sum())
+        }
+    }
+
+    # ---------------------------------------------------------
+    # NORMALIZATION (NO LEAKAGE)
+    # ---------------------------------------------------------
+    print("Normalizing (train-only)...")
+
+    train_mask = sub["user"].train_mask
 
     for ntype in ["user", "product", "review"]:
         x = sub[ntype].x.float()
         x = torch.nan_to_num(x, nan=0.0)
-        mean = x.mean(dim=0, keepdim=True)
-        std = x.std(dim=0, keepdim=True) + 1e-6
+
+        if ntype == "user":
+            idx = train_mask
+        else:
+            idx = torch.ones(x.size(0), dtype=torch.bool, device=x.device)
+
+        mean = x[idx].mean(dim=0, keepdim=True)
+        std = x[idx].std(dim=0, keepdim=True) + 1e-6
+
         sub[ntype].x = (x - mean) / std
 
-    encoder = HeteroFeatureEncoder().to(device)
-    base_model = GraphSAGEBase(hidden_channels=64, out_channels=1)
-    model = to_hetero(base_model, sub.metadata(), aggr="mean").to(device)
+    print("Normalization done.")
 
+    # ---------------------------------------------------------
+    # MODEL
+    # ---------------------------------------------------------
+    
+    encoder = HeteroFeatureEncoder().to(device)
+    base_model = GraphSAGEBase(hidden_channels=128, out_channels=1)
+    model = to_hetero(base_model, sub.metadata(), aggr="mean").to(device)
+    
     optimizer = torch.optim.Adam(
         list(encoder.parameters()) + list(model.parameters()),
-        lr=5e-4
+        lr=5e-4,
+        weight_decay=1e-5
     )
-    criterion = nn.BCEWithLogitsLoss()
 
-    loader = NeighborLoader(
+    # Compute class imbalance weight
+    y_train = sub["user"].y[sub["user"].train_mask].float()
+    pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
+
+    print("Pos weight:", float(pos_weight))
+
+    criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
+    
+    # ---------------------------------------------------------
+    # LOADERS (USER TARGET)
+    # ---------------------------------------------------------
+    train_loader = NeighborLoader(
         sub,
-        num_neighbors=[10, 10],
-        batch_size=2048,
-        input_nodes=("user", None)
+        num_neighbors=[20, 15],
+        batch_size=4096,
+        input_nodes=("user", sub["user"].train_mask),
     )
 
-    print("Training GraphSAGE (USER-CHURN, sampled)...")
+    val_loader = NeighborLoader(
+        sub,
+        num_neighbors=[20, 15],   # 🔥 más contexto
+        batch_size=4096,          # 🔥 más datos por batch
+        input_nodes=("user", sub["user"].val_mask),
+    )
 
-    for epoch in range(1, 6):
+    test_loader = NeighborLoader(
+        sub,
+        num_neighbors=[20, 15],   # 🔥 más contexto
+        batch_size=4096,          # 🔥 más datos por batch
+        input_nodes=("user", sub["user"].test_mask),
+    )
+
+    print("Training GraphSAGE (USER-CHURN)...")
+
+    best_val_auc = 0.0
+    best_epoch = 0
+
+    for epoch in range(1, report["config"]["epochs"] + 1):
+
+        # ---------------- TRAIN ----------------
         model.train()
         encoder.train()
 
@@ -217,19 +216,19 @@ def train_graphsage_user_churn():
         all_preds = []
         all_labels = []
 
-        for batch in loader:
+        for batch in train_loader:
             batch = batch.to(device)
             optimizer.zero_grad()
 
             x_dict = encoder(batch.x_dict)
             out_dict = model(x_dict, batch.edge_index_dict)
 
-            # ✅ FIX: avoid scalar bug
             logits = out_dict["user"].view(-1)
             y = batch["user"].y.float()
 
             loss = criterion(logits, y)
             loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
 
             total_loss += loss.item() * y.size(0)
@@ -237,44 +236,118 @@ def train_graphsage_user_churn():
             preds = torch.sigmoid(logits).detach().cpu().numpy()
             labels = y.detach().cpu().numpy()
 
-            mask = ~np.isnan(preds)
-            preds_clean = preds[mask]
-            labels_clean = labels[mask]
-
-            if preds_clean.size > 0:
-                all_preds.append(preds_clean)
-                all_labels.append(labels_clean)
-
-        if len(all_preds) == 0:
-            print(f"[GraphSAGE USER-CHURN] Epoch {epoch} | No valid predictions.")
-            continue
+            all_preds.append(preds)
+            all_labels.append(labels)
 
         all_preds = np.concatenate(all_preds)
         all_labels = np.concatenate(all_labels)
 
-        auc = roc_auc_score(all_labels, all_preds)
+        train_auc = roc_auc_score(all_labels, all_preds)
         avg_loss = total_loss / all_labels.shape[0]
 
-        print(f"[GraphSAGE USER-CHURN] Epoch {epoch} | Loss={avg_loss:.4f} | AUROC={auc:.4f}")
+        # ---------------- VALIDATION ----------------
+        model.eval()
+        encoder.eval()
 
-        report["epochs"].append({
+        val_preds = []
+        val_labels = []
+
+        with torch.no_grad():
+            for batch in val_loader:
+                batch = batch.to(device)
+
+                x_dict = encoder(batch.x_dict)
+                out_dict = model(x_dict, batch.edge_index_dict)
+
+                logits = out_dict["user"].view(-1)
+                y = batch["user"].y.float()
+
+                preds = torch.sigmoid(logits).cpu().numpy()
+                labels = y.cpu().numpy()
+
+                val_preds.append(preds)
+                val_labels.append(labels)
+
+        val_preds = np.concatenate(val_preds)
+        val_labels = np.concatenate(val_labels)
+
+        val_auc = roc_auc_score(val_labels, val_preds)
+
+        if val_auc > best_val_auc:
+            best_val_auc = val_auc
+            best_epoch = epoch
+
+        print(
+            f"[Epoch {epoch}] "
+            f"Loss={avg_loss:.4f} | "
+            f"Train AUC={train_auc:.4f} | "
+            f"Val AUC={val_auc:.4f}"
+        )
+
+        report["training"]["epochs"].append({
             "epoch": epoch,
             "loss": float(avg_loss),
-            "auroc": float(auc),
-            "num_samples": int(all_labels.shape[0])
+            "train_auroc": float(train_auc),
+            "val_auroc": float(val_auc)
         })
 
-    if len(report["epochs"]) > 0:
-        report["final"] = {
-            "best_auroc": float(max(e["auroc"] for e in report["epochs"]))
-        }
+    # ---------------------------------------------------------
+    # TEST
+    # ---------------------------------------------------------
+    model.eval()
+    encoder.eval()
 
-    report["runtime_seconds"] = round(time.time() - start, 2)
+    test_preds = []
+    test_labels = []
+
+    with torch.no_grad():
+        for batch in test_loader:
+            batch = batch.to(device)
+
+            x_dict = encoder(batch.x_dict)
+            out_dict = model(x_dict, batch.edge_index_dict)
+
+            logits = out_dict["user"].view(-1)
+            y = batch["user"].y.float()
+
+            preds = torch.sigmoid(logits).cpu().numpy()
+            labels = y.cpu().numpy()
+
+            test_preds.append(preds)
+            test_labels.append(labels)
+
+    test_preds = np.concatenate(test_preds)
+    test_labels = np.concatenate(test_labels)
+
+    test_auc = roc_auc_score(test_labels, test_preds)
+
+    report["evaluation"]["val"] = {
+        "best_auroc": float(best_val_auc),
+        "best_epoch": int(best_epoch)
+    }
+
+    report["evaluation"]["test"] = {
+        "auroc": float(test_auc),
+        "num_samples": int(test_labels.shape[0])
+    }
+
+    report["diagnostics"] = {
+        "prediction_stats": {
+            "mean": float(test_preds.mean()),
+            "std": float(test_preds.std()),
+            "min": float(test_preds.min()),
+            "max": float(test_preds.max())
+        }
+    }
+
+    report["runtime"] = {
+        "total_seconds": round(time.time() - start, 2)
+    }
 
     with open(REPORT_PATH, "w") as f:
         json.dump(report, f, indent=4)
 
-    print(f"\nGraphSAGE report saved to {REPORT_PATH}")
+    print(f"\nGraphSAGE USER report saved to {REPORT_PATH}")
     print("Training completed.")
 
 

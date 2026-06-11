@@ -9,7 +9,7 @@ from sklearn.metrics import roc_auc_score
 import numpy as np
 
 # ---------------------------------------------------------
-# PATH CONFIGURATION (FIXED)
+# PATH CONFIGURATION
 # ---------------------------------------------------------
 
 CURRENT_DIR = os.path.dirname(__file__)
@@ -28,69 +28,13 @@ print("Using device:", device)
 
 
 # ---------------------------------------------------------
-# Subgraph filtering (temporal window + top-k reviews/user)
-# ---------------------------------------------------------
-def filter_subgraph(data, cutoff_ts=1420070400, window_days=90, top_k=10):
-    window = window_days * 24 * 3600
-
-    ts = data["review"].x[:, 4]
-    mask_rev = (ts >= cutoff_ts - window) & (ts <= cutoff_ts + window)
-    rev_in_window = mask_rev.nonzero(as_tuple=True)[0]
-
-    if rev_in_window.numel() == 0:
-        raise RuntimeError("No reviews found in the selected temporal window.")
-
-    ur = data["user", "wrote", "review"].edge_index.to(device)
-    user_ids = ur[0]
-    review_ids = ur[1]
-
-    mask_edges = torch.isin(review_ids, rev_in_window)
-    user_ids = user_ids[mask_edges]
-    review_ids = review_ids[mask_edges]
-
-    unique_users = torch.unique(user_ids)
-    final_reviews = []
-
-    for u in unique_users:
-        r = review_ids[user_ids == u]
-        if r.numel() > top_k:
-            r = r[:top_k]
-        final_reviews.append(r)
-
-    if len(final_reviews) == 0:
-        raise RuntimeError("No user-review edges after top-k filtering.")
-
-    final_reviews = torch.unique(torch.cat(final_reviews))
-
-    rp = data["review", "about", "product"].edge_index.to(device)
-    prod_raw = rp[1][torch.isin(rp[0], final_reviews)]
-    unique_prods, counts = torch.unique(prod_raw, return_counts=True)
-    prod_idx = unique_prods[counts >= 2]
-
-    user_idx = ur[0][torch.isin(ur[1], final_reviews)].unique()
-
-    sub = data.subgraph({
-        "user": user_idx,
-        "review": final_reviews,
-        "product": prod_idx
-    })
-
-    print("Subgraph sizes (HGT):")
-    print(" users:", sub["user"].x.size(0))
-    print(" reviews:", sub["review"].x.size(0))
-    print(" products:", sub["product"].x.size(0))
-
-    return sub
-
-
-# ---------------------------------------------------------
-# Per-type encoders
+# FEATURE ENCODER
 # ---------------------------------------------------------
 class HeteroFeatureEncoder(nn.Module):
     def __init__(self):
         super().__init__()
-        self.user_lin = nn.Linear(3, 64)
-        self.product_lin = nn.Linear(5, 64)
+        self.user_lin = nn.Linear(6, 64)
+        self.product_lin = nn.Linear(8, 64)
         self.review_lin = nn.Linear(5, 64)
 
     def forward(self, x_dict):
@@ -102,29 +46,18 @@ class HeteroFeatureEncoder(nn.Module):
 
 
 # ---------------------------------------------------------
-# Base HGT
+# HGT MODEL
 # ---------------------------------------------------------
 class HGTBase(nn.Module):
     def __init__(self, hidden_channels, out_channels, num_heads=4, metadata=None):
         super().__init__()
 
-        self.conv1 = HGTConv(
-            in_channels=hidden_channels,
-            out_channels=hidden_channels,
-            metadata=metadata,
-            heads=num_heads
-        )
-
-        self.conv2 = HGTConv(
-            in_channels=hidden_channels,
-            out_channels=hidden_channels,
-            metadata=metadata,
-            heads=num_heads
-        )
+        self.conv1 = HGTConv(hidden_channels, hidden_channels, metadata, heads=num_heads)
+        self.conv2 = HGTConv(hidden_channels, hidden_channels, metadata, heads=num_heads)
 
         self.lin_dict = nn.ModuleDict({
             ntype: nn.Linear(hidden_channels, out_channels)
-            for ntype in (metadata[0] if metadata is not None else [])
+            for ntype in metadata[0]
         })
 
     def forward(self, x_dict, edge_index_dict):
@@ -134,63 +67,102 @@ class HGTBase(nn.Module):
         x_dict = self.conv2(x_dict, edge_index_dict)
         x_dict = {k: v.relu() for k, v in x_dict.items()}
 
-        out_dict = {
-            ntype: self.lin_dict[ntype](x)
-            for ntype, x in x_dict.items()
+        return {
+            k: self.lin_dict[k](v)
+            for k, v in x_dict.items()
         }
 
-        return out_dict
-
 
 # ---------------------------------------------------------
-# ITEM-CHURN TRAINING
+# TRAIN
 # ---------------------------------------------------------
 def train_hgt_item_churn():
+
     start = time.time()
 
     report = {
-        "epochs": []
-    }
-
-    # ---------------------------------------------------------
-    # Configuration
-    # ---------------------------------------------------------
-    report["config"] = {
-        "model": "HGT",
-        "task": "item_churn",
-        "hidden_dim": 64,
-        "num_heads": 4,
-        "num_layers": 2,
-        "epochs": 5,
-        "learning_rate": 5e-4,
-        "batch_size": 1024,
-        "num_neighbors": [10, 10],
-        "top_k_reviews": 10,
-        "window_days": 90
+        "meta": {
+            "model_name": "hgt_item_churn",
+            "timestamp": int(time.time()),
+            "device": str(device),
+            "framework": "PyTorch Geometric"
+        },
+        "config": {
+            "model": "HGT",
+            "task": "item_churn",
+            "hidden_dim": 64,
+            "num_heads": 4,
+            "num_layers": 2,
+            "epochs": 15,
+            "learning_rate": 5e-4,
+            "batch_size": 2048,
+            "num_neighbors": [15, 10],
+        },
+        "dataset": {},
+        "splits": {},
+        "training": {"epochs": []},
+        "evaluation": {"val": {}, "test": {}},
+        "diagnostics": {},
+        "runtime": {}
     }
 
     print("Loading graph...")
-    data = torch.load(GRAPH_PATH, map_location=device, weights_only=False).to(device)
+    data = torch.load(GRAPH_PATH, map_location=device)
+    data = data.to(device)
 
-    sub = filter_subgraph(data, window_days=90, top_k=10)
+    sub = data
 
     # ---------------------------------------------------------
-    # Dataset summary
+    # DATASET INFO
     # ---------------------------------------------------------
     report["dataset"] = {
         "num_users": int(sub["user"].x.size(0)),
         "num_items": int(sub["product"].x.size(0)),
-        "num_reviews": int(sub["review"].x.size(0))
+        "num_reviews": int(sub["review"].x.size(0)),
     }
 
-    # Normalize features
+    report["splits"] = {
+        "train_size": int(sub["product"].train_mask.sum()),
+        "val_size": int(sub["product"].val_mask.sum()),
+        "test_size": int(sub["product"].test_mask.sum()),
+    }
+
+    y_full = sub["product"].y.float()
+
+    report["dataset"]["label_distribution"] = {
+        "mean": float(y_full.mean().item()),
+        "counts": {
+            "0": int((y_full == 0).sum()),
+            "1": int((y_full == 1).sum())
+        }
+    }
+
+    # ---------------------------------------------------------
+    # NORMALIZATION (NO LEAKAGE)
+    # ---------------------------------------------------------
+    print("Normalizing (train-only)...")
+
+    train_mask = sub["product"].train_mask
+
     for ntype in ["user", "product", "review"]:
         x = sub[ntype].x.float()
         x = torch.nan_to_num(x, nan=0.0)
-        mean = x.mean(dim=0, keepdim=True)
-        std = x.std(dim=0, keepdim=True) + 1e-6
+
+        if ntype == "product":
+            idx = train_mask
+        else:
+            idx = torch.ones(x.size(0), dtype=torch.bool, device=x.device)
+
+        mean = x[idx].mean(0, keepdim=True)
+        std = x[idx].std(0, keepdim=True) + 1e-6
+
         sub[ntype].x = (x - mean) / std
 
+    print("Normalization done.")
+
+    # ---------------------------------------------------------
+    # MODEL
+    # ---------------------------------------------------------
     encoder = HeteroFeatureEncoder().to(device)
 
     model = HGTBase(
@@ -202,21 +174,41 @@ def train_hgt_item_churn():
 
     optimizer = torch.optim.Adam(
         list(encoder.parameters()) + list(model.parameters()),
-        lr=5e-4
+        lr=5e-4,
+        weight_decay=1e-5
     )
 
-    criterion = nn.BCEWithLogitsLoss()
+    # imbalance handling
+    y_train = sub["product"].y[sub["product"].train_mask].float()
+    pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
 
-    loader = NeighborLoader(
+    criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
+
+    # ---------------------------------------------------------
+    # LOADERS (STRICT SPLIT)
+    # ---------------------------------------------------------
+    train_loader = NeighborLoader(
         sub,
-        num_neighbors=[10, 10],
-        batch_size=1024,
-        input_nodes=("product", None)
+        num_neighbors=[15, 10],
+        batch_size=2048,
+        input_nodes=("product", sub["product"].train_mask),
+    )
+
+    val_loader = NeighborLoader(
+        sub,
+        num_neighbors=[15, 10],
+        batch_size=2048,
+        input_nodes=("product", sub["product"].val_mask),
     )
 
     print("Training HGT (ITEM-CHURN)...")
 
-    for epoch in range(1, 6):
+    best_val_auc = 0.0
+    best_epoch = 0
+
+    for epoch in range(1, report["config"]["epochs"] + 1):
+
+        # ================= TRAIN =================
         model.train()
         encoder.train()
 
@@ -224,66 +216,130 @@ def train_hgt_item_churn():
         all_preds = []
         all_labels = []
 
-        for batch in loader:
+        for batch in train_loader:
             batch = batch.to(device)
             optimizer.zero_grad()
 
             x_dict = encoder(batch.x_dict)
             out_dict = model(x_dict, batch.edge_index_dict)
 
-            logits = out_dict["product"].squeeze()
+            logits = out_dict["product"].view(-1)
             y = batch["product"].y.float()
 
             loss = criterion(logits, y)
             loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
 
             total_loss += loss.item() * y.size(0)
 
-            preds = torch.sigmoid(logits).detach().cpu().numpy()
-            labels = y.detach().cpu().numpy()
-
-            mask = ~np.isnan(preds)
-            preds_clean = preds[mask]
-            labels_clean = labels[mask]
-
-            if preds_clean.size > 0:
-                all_preds.append(preds_clean)
-                all_labels.append(labels_clean)
-
-        if not all_preds:
-            print(f"[HGT ITEM-CHURN] Epoch {epoch} | No valid predictions.")
-            continue
+            all_preds.append(torch.sigmoid(logits).detach().cpu().numpy())
+            all_labels.append(y.detach().cpu().numpy())
 
         all_preds = np.concatenate(all_preds)
         all_labels = np.concatenate(all_labels)
 
-        auc = roc_auc_score(all_labels, all_preds)
+        train_auc = roc_auc_score(all_labels, all_preds)
         avg_loss = total_loss / all_labels.shape[0]
 
-        print(f"[HGT ITEM-CHURN] Epoch {epoch} | Loss={avg_loss:.4f} | AUROC={auc:.4f}")
+        # ================= VALIDATION =================
+        model.eval()
+        encoder.eval()
 
-        report["epochs"].append({
+        val_preds = []
+        val_labels = []
+
+        with torch.no_grad():
+            for batch in val_loader:
+                batch = batch.to(device)
+
+                x_dict = encoder(batch.x_dict)
+                out_dict = model(x_dict, batch.edge_index_dict)
+
+                logits = out_dict["product"].view(-1)
+                y = batch["product"].y.float()
+
+                val_preds.append(torch.sigmoid(logits).cpu().numpy())
+                val_labels.append(y.cpu().numpy())
+
+        val_preds = np.concatenate(val_preds)
+        val_labels = np.concatenate(val_labels)
+
+        val_auc = roc_auc_score(val_labels, val_preds)
+
+        if val_auc > best_val_auc:
+            best_val_auc = val_auc
+            best_epoch = epoch
+
+        print(f"[Epoch {epoch}] Loss={avg_loss:.4f} | Train AUC={train_auc:.4f} | Val AUC={val_auc:.4f}")
+
+        report["training"]["epochs"].append({
             "epoch": epoch,
             "loss": float(avg_loss),
-            "auroc": float(auc),
-            "num_samples": int(all_labels.shape[0])
+            "train_auroc": float(train_auc),
+            "val_auroc": float(val_auc)
         })
 
-    # ---------------------------------------------------------
-    # Final metrics
-    # ---------------------------------------------------------
-    if len(report["epochs"]) > 0:
-        report["final"] = {
-            "best_auroc": float(max(e["auroc"] for e in report["epochs"]))
-        }
+    # ================= TEST =================
+    test_loader = NeighborLoader(
+        sub,
+        num_neighbors=[15, 10],
+        batch_size=2048,
+        input_nodes=("product", sub["product"].test_mask),
+    )
 
-    report["runtime_seconds"] = round(time.time() - start, 2)
+    model.eval()
+    encoder.eval()
+
+    test_preds = []
+    test_labels = []
+
+    with torch.no_grad():
+        for batch in test_loader:
+            batch = batch.to(device)
+
+            x_dict = encoder(batch.x_dict)
+            out_dict = model(x_dict, batch.edge_index_dict)
+
+            logits = out_dict["product"].view(-1)
+            y = batch["product"].y.float()
+
+            test_preds.append(torch.sigmoid(logits).cpu().numpy())
+            test_labels.append(y.cpu().numpy())
+
+    test_preds = np.concatenate(test_preds)
+    test_labels = np.concatenate(test_labels)
+
+    test_auc = roc_auc_score(test_labels, test_preds)
+
+    # FINAL METRICS
+    report["evaluation"]["val"] = {
+        "best_auroc": float(best_val_auc),
+        "best_epoch": int(best_epoch)
+    }
+
+    report["evaluation"]["test"] = {
+        "auroc": float(test_auc),
+        "num_samples": int(test_labels.shape[0])
+    }
+
+    report["diagnostics"] = {
+        "prediction_stats": {
+            "mean": float(test_preds.mean()),
+            "std": float(test_preds.std()),
+            "min": float(test_preds.min()),
+            "max": float(test_preds.max())
+        }
+    }
+
+    report["runtime"] = {
+        "total_seconds": round(time.time() - start, 2)
+    }
 
     with open(REPORT_PATH, "w") as f:
         json.dump(report, f, indent=4)
 
-    print(f"\nHGT report saved to {REPORT_PATH}")
+    print(f"\nHGT ITEM report saved to {REPORT_PATH}")
     print("Training completed.")
 
 

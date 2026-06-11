@@ -13,7 +13,7 @@ PROJECT_DIR = os.path.dirname(MODEL_DIR)
 
 DATA_DIR = os.path.join(PROJECT_DIR, "data")
 GRAPH_DIR = os.path.join(MODEL_DIR, "results")
-REPORT_DIR = os.path.join(MODEL_DIR, "logs")
+REPORT_DIR = os.path.join(MODEL_DIR, "results")
 
 os.makedirs(GRAPH_DIR, exist_ok=True)
 os.makedirs(REPORT_DIR, exist_ok=True)
@@ -34,7 +34,11 @@ def main():
     e_ur = pl.read_parquet(f"{DATA_DIR}/edges_user_review.parquet")
     e_rp = pl.read_parquet(f"{DATA_DIR}/edges_review_product.parquet")
 
-    print("Loaded shapes:", users.shape, products.shape, reviews.shape, flush=True)
+    print("Loaded shapes:", users.shape, products.shape, reviews.shape)
+
+    # ---------------------------------------------------------
+    # ADD INDEXES
+    # ---------------------------------------------------------
 
     users = users.with_row_index("user_idx")
     products = products.with_row_index("prod_idx")
@@ -44,168 +48,151 @@ def main():
     prod_map_df = products.select(["product_id", "prod_idx"])
     rev_map_df = reviews.select(["review_id", "rev_idx"])
 
-    print("Building features...", flush=True)
+    # ---------------------------------------------------------
+    # FEATURE BUILDING
+    # ---------------------------------------------------------
+
+    print("\n=== STEP 2: Building features ===")
 
     user_x = torch.from_numpy(
-        users.select(["review_count", "mean_rating", "verified_ratio"])
-        .to_numpy().copy()
+        users.select([
+            "review_count",
+            "mean_rating",
+            "verified_ratio",
+            "time_since_last_user",
+            "reviews_last_30d",
+            "reviews_last_90d"
+        ]).to_numpy().copy()
     ).float()
 
     prod_x = torch.from_numpy(
         products.select([
-            "price", "category_id", "brand_id",
-            "title_length", "description_length"
+            "price",
+            "category_id",
+            "brand_id",
+            "title_length",
+            "description_length",
+            "time_since_last_product",
+            "reviews_last_30d",
+            "reviews_last_90d"
         ]).to_numpy().copy()
     ).float()
 
-    reviews = reviews.with_columns(
-        pl.col("dt").dt.epoch().alias("unix_timestamp")
-    )
+    reviews = reviews.with_columns([
+        pl.col("dt").dt.epoch().alias("ts")
+    ])
+
+    max_ts = reviews["ts"].max()
+
+    reviews = reviews.with_columns([
+        (max_ts - pl.col("ts")).alias("time_since_review")
+    ])
 
     rev_x = torch.from_numpy(
         reviews.select([
-            "rating", "verified",
-            "review_text_length", "summary_length",
-            "unix_timestamp"
+            "rating",
+            "verified",
+            "review_text_length",
+            "summary_length",
+            "time_since_review"
         ]).to_numpy().copy()
     ).float()
 
-    print("Feature tensors built:", flush=True)
+    print("Feature shapes:")
+    print(" users:", user_x.shape)
+    print(" products:", prod_x.shape)
+    print(" reviews:", rev_x.shape)
+
+    report["feature_shapes"] = {
+        "user_features": int(user_x.shape[1]),
+        "product_features": int(prod_x.shape[1]),
+        "review_features": int(rev_x.shape[1])
+    }
+
+    # ---------------------------------------------------------
+    # NORMALIZATION
+    # ---------------------------------------------------------
+
+    def normalize(x):
+        mean = x.mean(dim=0, keepdim=True)
+        std = x.std(dim=0, keepdim=True) + 1e-6
+        return (x - mean) / std
+
+    user_x = normalize(user_x)
+    prod_x = normalize(prod_x)
+    rev_x = normalize(rev_x)
+
+    print("Normalization done")
+
+    report["feature_distribution_after_norm"] = {
+        "user_mean": float(user_x.mean()),
+        "user_std": float(user_x.std()),
+        "product_mean": float(prod_x.mean()),
+        "product_std": float(prod_x.std()),
+        "review_mean": float(rev_x.mean()),
+        "review_std": float(rev_x.std())
+    }
 
     del reviews
     gc.collect()
 
-    print("\n=== STEP 2: CHURN (AUTO FIX) ===", flush=True)
+    # ---------------------------------------------------------
+    # LABELS
+    # ---------------------------------------------------------
 
-    reviews_small = pl.read_parquet(
-        f"{DATA_DIR}/reviews.parquet",
-        columns=["customer_id", "product_id", "dt"]
-    )
+    print("\n=== STEP 3: Using precomputed churn ===")
 
-    reviews_small = reviews_small.with_columns(
-        pl.col("dt").dt.epoch().alias("unix_timestamp")
-    )
+    user_y = torch.from_numpy(users["churn"].to_numpy()).float()
+    prod_y = torch.from_numpy(products["churn"].to_numpy()).float()
 
-    min_ts = reviews_small["unix_timestamp"].min()
-    max_ts = reviews_small["unix_timestamp"].max()
-
-    window = 90 * 24 * 3600 * 1_000_000
-
-    print("\n=== CUT-OFF SEARCH ===", flush=True)
-    print("Time range:", min_ts, "→", max_ts)
-    print("Window (μs):", window)
-    print("Window (days):", window / (24 * 3600 * 1_000_000))
-
-    valid_found = False
-
-    # MODIFICATION: start earlier to improve class balance
-    for frac in [0.7, 0.6, 0.5, 0.4]:
-        cutoff = int(min_ts + frac * (max_ts - min_ts))
-
-        past = reviews_small.filter(pl.col("unix_timestamp") <= cutoff)
-        future = reviews_small.filter(pl.col("unix_timestamp") > cutoff)
-        future_window = future.filter(pl.col("unix_timestamp") <= cutoff + window)
-
-        print(f"\nTrying frac={frac}")
-        print("Cutoff:", cutoff)
-        print("Future window size:", future_window.shape[0])
-
-        if future_window.shape[0] > 1000:
-            print("Valid cutoff found")
-            valid_found = True
-            break
-
-    if not valid_found:
-        print("WARNING: fallback cutoff")
-        cutoff = int(min_ts + 0.5 * (max_ts - min_ts))
-
-    print("\n=== FINAL DECISION ===")
-    print("Final cutoff:", cutoff)
-    print("Final window (days):", 90)
-
-    past = reviews_small.filter(pl.col("unix_timestamp") <= cutoff)
-    future = reviews_small.filter(pl.col("unix_timestamp") > cutoff)
-    future_window = future.filter(pl.col("unix_timestamp") <= cutoff + window)
-
-    print("Final future window size:", future_window.shape[0])
-
-    # ---------------- USER ----------------
-    active_users = future_window.select("customer_id").unique()
-    active_users = active_users.with_columns(pl.lit(1).alias("is_active"))
-
-    last_u = past.group_by("customer_id").agg(
-        pl.col("unix_timestamp").max().alias("last_ts")
-    )
-
-    last_u = last_u.join(active_users, on="customer_id", how="left")
-
-    user_churn_final = last_u.with_columns(
-        (pl.col("is_active").fill_null(0) == 0)
-        .cast(pl.Float32)
-        .alias("churn")
-    )
-
-    user_dist = user_churn_final["churn"].value_counts()
-    print("\nUser churn distribution:", user_dist)
-
-    user_counts = user_dist["count"].to_list()
-    user_balance = min(user_counts) / max(user_counts)
-    print("User balance ratio:", user_balance)
-
-    # ---------------- ITEM ----------------
-    active_products = future_window.select("product_id").unique()
-    active_products = active_products.with_columns(pl.lit(1).alias("is_active"))
-
-    last_p = past.group_by("product_id").agg(
-        pl.col("unix_timestamp").max().alias("last_ts")
-    )
-
-    last_p = last_p.join(active_products, on="product_id", how="left")
-
-    item_churn_final = last_p.with_columns(
-        (pl.col("is_active").fill_null(0) == 0)
-        .cast(pl.Float32)
-        .alias("churn")
-    )
-
-    item_dist = item_churn_final["churn"].value_counts()
-    print("\nItem churn distribution:", item_dist)
-
-    item_counts = item_dist["count"].to_list()
-    item_balance = min(item_counts) / max(item_counts)
-    print("Item balance ratio:", item_balance)
+    user_dist = users["churn"].value_counts()
+    item_dist = products["churn"].value_counts()
 
     report["churn"] = {
-        "cutoff": int(cutoff),
-        "window_days": 90,
-        "future_window_size": int(future_window.shape[0]),
         "user_distribution": user_dist.to_dict(as_series=False),
         "item_distribution": item_dist.to_dict(as_series=False),
-        "user_balance_ratio": user_balance,
-        "item_balance_ratio": item_balance
+        "user_churn_rate": float(user_y.mean()),
+        "item_churn_rate": float(prod_y.mean())
     }
 
-    # ---------------- FINAL ASSIGN ----------------
-    users = users.join(
-        user_churn_final.select(["customer_id", "churn"]),
-        on="customer_id",
-        how="left"
-    ).with_columns(pl.col("churn").fill_null(1))
+    # ---------------------------------------------------------
+    # GRAPH STATS
+    # ---------------------------------------------------------
 
-    user_y = torch.from_numpy(users["churn"].to_numpy().copy()).float()
+    report["graph_stats"] = {
+        "n_user_nodes": int(users.shape[0]),
+        "n_product_nodes": int(products.shape[0]),
+        "n_review_nodes": int(e_ur.shape[0]),
+        "n_edges_user_review": int(e_ur.shape[0]),
+        "n_edges_review_product": int(e_rp.shape[0])
+    }
 
-    products = products.join(
-        item_churn_final.select(["product_id", "churn"]),
-        on="product_id",
-        how="left"
-    ).with_columns(pl.col("churn").fill_null(1))
+    report["graph_density"] = {
+        "user_review_density": float(e_ur.shape[0] / users.shape[0]),
+        "review_product_density": float(e_rp.shape[0] / products.shape[0])
+    }
 
-    prod_y = torch.from_numpy(products["churn"].to_numpy().copy()).float()
+    user_degree = e_ur.group_by("customer_id").len()
+    product_degree = e_rp.group_by("product_id").len()
 
-    del reviews_small
-    gc.collect()
+    report["degree_stats"] = {
+        "users": {
+            "mean": float(user_degree["len"].mean()),
+            "std": float(user_degree["len"].std()),
+            "max": int(user_degree["len"].max())
+        },
+        "products": {
+            "mean": float(product_degree["len"].mean()),
+            "std": float(product_degree["len"].std()),
+            "max": int(product_degree["len"].max())
+        }
+    }
 
-    print("\n=== EDGES ===")
+    # ---------------------------------------------------------
+    # EDGES
+    # ---------------------------------------------------------
+
+    print("\n=== STEP 5: Building edges ===")
 
     ur_np = e_ur.join(user_map_df, on="customer_id") \
         .join(rev_map_df, on="review_id") \
@@ -220,9 +207,12 @@ def main():
     ur_edge = torch.from_numpy(ur_np).long()
     rp_edge = torch.from_numpy(rp_np).long()
 
-    print("\n=== GRAPH ===")
+    # ---------------------------------------------------------
+    # GRAPH BUILD
+    # ---------------------------------------------------------
 
     data = HeteroData()
+
     data["user"].x = user_x
     data["product"].x = prod_x
     data["review"].x = rev_x
@@ -235,7 +225,48 @@ def main():
 
     data = ToUndirected()(data)
 
-    print(data)
+    # SPLITS (USER)
+    num_users = data["user"].num_nodes
+
+    train_mask = torch.zeros(num_users, dtype=torch.bool)
+    val_mask = torch.zeros(num_users, dtype=torch.bool)
+    test_mask = torch.zeros(num_users, dtype=torch.bool)
+
+    train_mask[:int(0.7 * num_users)] = True
+    val_mask[int(0.7 * num_users):int(0.85 * num_users)] = True
+    test_mask[int(0.85 * num_users):] = True
+
+    data["user"].train_mask = train_mask
+    data["user"].val_mask = val_mask
+    data["user"].test_mask = test_mask
+
+    # ✅ ✅ ✅ FIX ADDED: PRODUCT MASKS (ONLY CHANGE)
+
+    num_products = data["product"].num_nodes
+
+    train_mask_p = torch.zeros(num_products, dtype=torch.bool)
+    val_mask_p = torch.zeros(num_products, dtype=torch.bool)
+    test_mask_p = torch.zeros(num_products, dtype=torch.bool)
+
+    train_mask_p[:int(0.7 * num_products)] = True
+    val_mask_p[int(0.7 * num_products):int(0.85 * num_products)] = True
+    test_mask_p[int(0.85 * num_products):] = True
+
+    data["product"].train_mask = train_mask_p
+    data["product"].val_mask = val_mask_p
+    data["product"].test_mask = test_mask_p
+
+    # ✅ ✅ ✅ END FIX
+
+    report["splits"] = {
+        "train_size": int(train_mask.sum()),
+        "val_size": int(val_mask.sum()),
+        "test_size": int(test_mask.sum())
+    }
+
+    # ---------------------------------------------------------
+    # SAVE
+    # ---------------------------------------------------------
 
     torch.save(data, GRAPH_PATH)
 
@@ -244,7 +275,7 @@ def main():
     with open(REPORT_PATH, "w") as f:
         json.dump(report, f, indent=4)
 
-    print("\nDONE")
+    print("\n DONE")
     print("Graph:", GRAPH_PATH)
     print("Report:", REPORT_PATH)
 

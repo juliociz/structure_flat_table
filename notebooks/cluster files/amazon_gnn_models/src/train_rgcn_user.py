@@ -6,10 +6,10 @@ from torch import nn
 from torch_geometric.nn import RGCNConv
 from sklearn.metrics import roc_auc_score
 import numpy as np
-
+from torch_geometric.loader import NeighborLoader
 
 # ---------------------------------------------------------
-# PATH CONFIGURATION (FIXED)
+# PATH CONFIGURATION
 # ---------------------------------------------------------
 
 CURRENT_DIR = os.path.dirname(__file__)
@@ -28,84 +28,25 @@ print("Using device:", device)
 
 
 # ---------------------------------------------------------
-# Subgraph filtering (same logic as GraphSAGE)
-# ---------------------------------------------------------
-def filter_subgraph(data, cutoff_ts=1420070400, window_days=90, top_k=10):
-    window = window_days * 24 * 3600
-
-    ts = data["review"].x[:, 4]
-    mask_rev = (ts >= cutoff_ts - window) & (ts <= cutoff_ts + window)
-    rev_in_window = mask_rev.nonzero(as_tuple=True)[0]
-
-    if rev_in_window.numel() == 0:
-        raise RuntimeError("No reviews found in the selected temporal window.")
-
-    ur = data["user", "wrote", "review"].edge_index.to(device)
-    user_ids = ur[0]
-    review_ids = ur[1]
-
-    mask_edges = torch.isin(review_ids, rev_in_window)
-    user_ids = user_ids[mask_edges]
-    review_ids = review_ids[mask_edges]
-
-    unique_users = torch.unique(user_ids)
-    final_reviews = []
-
-    for u in unique_users:
-        r = review_ids[user_ids == u]
-        if r.numel() > top_k:
-            r = r[:top_k]
-        final_reviews.append(r)
-
-    if len(final_reviews) == 0:
-        raise RuntimeError("No user-review edges after top-k filtering.")
-
-    final_reviews = torch.unique(torch.cat(final_reviews))
-
-    rp = data["review", "about", "product"].edge_index.to(device)
-    prod_raw = rp[1][torch.isin(rp[0], final_reviews)]
-    unique_prods, counts = torch.unique(prod_raw, return_counts=True)
-    prod_idx = unique_prods[counts >= 2]
-
-    user_idx = ur[0][torch.isin(ur[1], final_reviews)].unique()
-
-    sub = data.subgraph({
-        "user": user_idx,
-        "review": final_reviews,
-        "product": prod_idx
-    })
-
-    print("Subgraph sizes (R-GCN subgraph):")
-    print(" users:", sub["user"].x.size(0))
-    print(" reviews:", sub["review"].x.size(0))
-    print(" products:", sub["product"].x.size(0))
-
-    return sub
-
-
-# ---------------------------------------------------------
-# R-GCN model
+# MODEL
 # ---------------------------------------------------------
 class RGCNModel(nn.Module):
-    def __init__(self, user_dim, prod_dim, rev_dim, embed_dim=32, num_relations=2):
+    def __init__(self, user_dim, prod_dim, rev_dim, embed_dim=32):
         super().__init__()
 
         self.proj_user = nn.Linear(user_dim, embed_dim)
         self.proj_prod = nn.Linear(prod_dim, embed_dim)
         self.proj_rev = nn.Linear(rev_dim, embed_dim)
 
-        self.conv1 = RGCNConv(embed_dim, embed_dim, num_relations=num_relations)
-        self.conv2 = RGCNConv(embed_dim, embed_dim, num_relations=num_relations)
+        self.conv1 = RGCNConv(embed_dim, embed_dim, num_relations=2)
+        self.conv2 = RGCNConv(embed_dim, embed_dim, num_relations=2)
         self.lin = nn.Linear(embed_dim, 1)
 
     def forward(self, data):
-        user_x = torch.nan_to_num(data["user"].x.float(), nan=0.0)
-        prod_x = torch.nan_to_num(data["product"].x.float(), nan=0.0)
-        rev_x = torch.nan_to_num(data["review"].x.float(), nan=0.0)
 
-        user_x = self.proj_user(user_x)
-        prod_x = self.proj_prod(prod_x)
-        rev_x = self.proj_rev(rev_x)
+        user_x = self.proj_user(data["user"].x)
+        prod_x = self.proj_prod(data["product"].x)
+        rev_x = self.proj_rev(data["review"].x)
 
         x = torch.cat([user_x, prod_x, rev_x], dim=0)
 
@@ -121,140 +62,230 @@ class RGCNModel(nn.Module):
         rp_src = rp[0] + num_users + num_prods
         rp_dst = rp[1] + num_users
 
-        edge_index = torch.cat(
-            [
-                torch.stack([ur_src, ur_dst], dim=0),
-                torch.stack([rp_src, rp_dst], dim=0),
-            ],
-            dim=1
-        )
+        edge_index = torch.cat([
+            torch.stack([ur_src, ur_dst]),
+            torch.stack([rp_src, rp_dst])
+        ], dim=1)
 
         edge_type = torch.cat([
-            torch.zeros(ur.size(1), dtype=torch.long, device=edge_index.device),
-            torch.ones(rp.size(1), dtype=torch.long, device=edge_index.device),
+            torch.zeros(ur.size(1), dtype=torch.long, device=x.device),
+            torch.ones(rp.size(1), dtype=torch.long, device=x.device),
         ])
 
         x = self.conv1(x, edge_index, edge_type).relu()
         x = self.conv2(x, edge_index, edge_type).relu()
+
         x = self.lin(x)
 
         return x.squeeze(), num_users
 
 
 # ---------------------------------------------------------
-# USER-CHURN TRAINING
+# TRAIN
 # ---------------------------------------------------------
 def train_rgcn_user_churn():
+
     start = time.time()
 
     report = {
-        "epochs": []
-    }
-
-    # ---------------------------------------------------------
-    # Configuration
-    # ---------------------------------------------------------
-    report["config"] = {
-        "model": "RGCN",
-        "task": "user_churn",
-        "embedding_dim": 32,
-        "num_relations": 2,
-        "epochs": 5,
-        "learning_rate": 5e-4,
-        "top_k_reviews": 10,
-        "window_days": 90
+        "meta": {
+            "model_name": "rgcn_user_churn",
+            "timestamp": int(time.time()),
+            "device": str(device),
+            "framework": "PyTorch Geometric"
+        },
+        "config": {
+            "model": "RGCN",
+            "task": "user_churn",
+            "embedding_dim": 32,
+            "num_layers": 2,
+            "epochs": 15,
+            "learning_rate": 5e-4
+        },
+        "dataset": {},
+        "splits": {},
+        "training": {"epochs": []},
+        "evaluation": {"val": {}, "test": {}},
+        "diagnostics": {},
+        "runtime": {}
     }
 
     print("Loading graph...")
-    data = torch.load(GRAPH_PATH, map_location=device, weights_only=False)
+    data = torch.load(GRAPH_PATH, map_location=device)
     data = data.to(device)
 
-    sub = filter_subgraph(data, window_days=90, top_k=10)
+    sub = data
+    
+    train_loader = NeighborLoader(
+        sub,
+        num_neighbors={key: [10, 10] for key in sub.edge_types},
+        input_nodes=('user', sub['user'].train_mask),
+        batch_size=1024,
+        shuffle=True
+    )
 
     # ---------------------------------------------------------
-    # Dataset summary
+    # DATASET INFO
     # ---------------------------------------------------------
     report["dataset"] = {
         "num_users": int(sub["user"].x.size(0)),
         "num_items": int(sub["product"].x.size(0)),
-        "num_reviews": int(sub["review"].x.size(0))
+        "num_reviews": int(sub["review"].x.size(0)),
     }
 
-    # normalize features
+    report["splits"] = {
+        "train_size": int(sub["user"].train_mask.sum()),
+        "val_size": int(sub["user"].val_mask.sum()),
+        "test_size": int(sub["user"].test_mask.sum()),
+    }
+
+    y_full = sub["user"].y.cpu().numpy()
+
+    report["dataset"]["label_distribution"] = {
+        "mean": float(y_full.mean()),
+        "counts": {
+            "0": int((y_full == 0).sum()),
+            "1": int((y_full == 1).sum())
+        }
+    }
+
+    # ---------------------------------------------------------
+    # NORMALIZATION (NO LEAKAGE)
+    # ---------------------------------------------------------
+    print("Normalizing (train-only)...")
+
+    train_mask = sub["user"].train_mask
+
     for ntype in ["user", "product", "review"]:
         x = sub[ntype].x.float()
         x = torch.nan_to_num(x, nan=0.0)
-        mean = x.mean(dim=0, keepdim=True)
-        std = x.std(dim=0, keepdim=True) + 1e-6
+
+        if ntype == "user":
+            idx = train_mask
+        else:
+            idx = torch.ones(x.size(0), dtype=torch.bool, device=x.device)
+
+        mean = x[idx].mean(0, keepdim=True)
+        std = x[idx].std(0, keepdim=True) + 1e-6
         sub[ntype].x = (x - mean) / std
 
-    print("DEBUG: after filter_subgraph and normalization")
-    print(" users:", sub["user"].x.size(0))
-    print(" reviews:", sub["review"].x.size(0))
-    print(" products:", sub["product"].x.size(0))
+    print("Normalization done.")
 
     model = RGCNModel(
-        user_dim=sub["user"].x.size(1),
-        prod_dim=sub["product"].x.size(1),
-        rev_dim=sub["review"].x.size(1),
-        embed_dim=32,
-        num_relations=2,
+        sub["user"].x.size(1),
+        sub["product"].x.size(1),
+        sub["review"].x.size(1),
+        embed_dim=32
     ).to(device)
 
     optimizer = torch.optim.Adam(model.parameters(), lr=5e-4)
     criterion = nn.BCEWithLogitsLoss()
 
-    print("Training R-GCN for USER-CHURN...")
+    best_val_auc = 0.0
+    best_epoch = 0
 
-    for epoch in range(1, 6):
+    print("Training R-GCN (USER-CHURN)...")
+
+    for epoch in range(1, report["config"]["epochs"] + 1):
+
+        # ================= TRAIN =================
         model.train()
-        optimizer.zero_grad()
+        all_preds = []
+        all_labels = []
 
-        out, num_users = model(sub)
-        logits = out[:num_users]
+        for batch in train_loader:
+            batch = batch.to(device)
 
-        y = sub["user"].y.to(device).float()
+            optimizer.zero_grad()
 
-        loss = criterion(logits, y)
-        loss.backward()
-        optimizer.step()
+            out, num_users = model(batch)
 
-        preds = torch.sigmoid(logits).detach().cpu().numpy()
-        labels = y.detach().cpu().numpy()
+            logits = out[:num_users]
+            y = batch["user"].y.float()
 
-        mask = ~np.isnan(preds)
-        preds_clean = preds[mask]
-        labels_clean = labels[mask]
+            mask = batch["user"].train_mask
 
-        if preds_clean.size == 0:
-            print(f"[R-GCN USER-CHURN] Epoch {epoch} | No valid predictions.")
-            continue
+            loss = criterion(logits[mask], y[mask])
+            loss.backward()
+            optimizer.step()
+            
+            all_preds.append(torch.sigmoid(logits[mask]).detach().cpu())
+            all_labels.append(y[mask].detach().cpu())
 
-        auc = roc_auc_score(labels_clean, preds_clean)
+        preds = torch.cat(all_preds).numpy()
+        labels = torch.cat(all_labels).numpy()
 
-        print(f"[R-GCN USER-CHURN] Epoch {epoch} | Loss={loss.item():.4f} | AUROC={auc:.4f}")
+        train_auc = roc_auc_score(labels, preds)
 
-        report["epochs"].append({
+        # ================= VALIDATION =================
+        model.eval()
+
+        with torch.no_grad():
+            out, num_users_full = model(sub)
+            logits = out[:num_users_full]
+
+            mask = sub["user"].val_mask
+            preds = torch.sigmoid(logits[mask]).cpu().numpy()
+            y_full = sub["user"].y.float()
+            labels = y_full[mask].cpu().numpy()
+
+            val_auc = roc_auc_score(labels, preds)
+
+        if val_auc > best_val_auc:
+            best_val_auc = val_auc
+            best_epoch = epoch
+
+        print(f"[Epoch {epoch}] Loss={loss.item():.4f} | Train AUC={train_auc:.4f} | Val AUC={val_auc:.4f}")
+
+        report["training"]["epochs"].append({
             "epoch": epoch,
             "loss": float(loss.item()),
-            "auroc": float(auc),
-            "num_samples": int(labels_clean.shape[0])
+            "train_auroc": float(train_auc),
+            "val_auroc": float(val_auc)
         })
 
-    # ---------------------------------------------------------
-    # Final metrics
-    # ---------------------------------------------------------
-    if len(report["epochs"]) > 0:
-        report["final"] = {
-            "best_auroc": float(max(e["auroc"] for e in report["epochs"]))
-        }
+    # ================= TEST =================
+    model.eval()
 
-    report["runtime_seconds"] = round(time.time() - start, 2)
+    with torch.no_grad():
+        out, num_users_full = model(sub)
+        logits = out[:num_users_full]
+
+        mask = sub["user"].test_mask
+        preds = torch.sigmoid(logits[mask]).cpu().numpy()
+        y_full = sub["user"].y.float()
+        labels = y_full[mask].cpu().numpy()
+
+
+    test_auc = roc_auc_score(labels, preds)
+
+    report["evaluation"]["val"] = {
+        "best_auroc": float(best_val_auc),
+        "best_epoch": int(best_epoch)
+    }
+
+    report["evaluation"]["test"] = {
+        "auroc": float(test_auc),
+        "num_samples": int(labels.shape[0])
+    }
+
+    report["diagnostics"] = {
+        "prediction_stats": {
+            "mean": float(preds.mean()),
+            "std": float(preds.std()),
+            "min": float(preds.min()),
+            "max": float(preds.max())
+        }
+    }
+
+    report["runtime"] = {
+        "total_seconds": round(time.time() - start, 2)
+    }
 
     with open(REPORT_PATH, "w") as f:
         json.dump(report, f, indent=4)
 
-    print(f"\nR-GCN report saved to {REPORT_PATH}")
+    print(f"\nR-GCN USER report saved to {REPORT_PATH}")
     print("Training completed.")
 
 
