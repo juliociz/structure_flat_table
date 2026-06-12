@@ -1,0 +1,66 @@
+=== SBATCH STARTED ===
+Job ID: 848311
+Hostname: nodecpu02
+Date: Thu Jun 11 20:59:58 CEST 2026
+Environment: base
+Python: /home/infres/nnaranjo-25/miniconda3/bin/python
+Working dir: /home/infres/nnaranjo-25/churn_project/amazon_flat_models
+Listing src:
+total 41K
+-rw-r--r-- 1 nnaranjo-25 eleves  14K Jun 11 20:59 preprocess_amazon.py
+-rw-r--r-- 1 nnaranjo-25 eleves 7.1K Jun 11 18:46 train_item_churn.py
+-rw-r--r-- 1 nnaranjo-25 eleves 7.1K Jun 11 18:45 train_user_churn.py
+Running preprocess...
+Loading review...
+Loading product...
+Loading customer...
+Merging...
+Merge done
+Cutoff: 1402513920000000
+Sorting past...
+
+--- USER DEBUG ---
+user_all columns: ['customer_id']
+active_users columns: ['customer_id', 'is_active']
+after join columns: ['customer_id', 'is_active']
+after join sample:
+ shape: (5, 2)
+┌─────────────┬───────────┐
+│ customer_id ┆ is_active │
+│ ---         ┆ ---       │
+│ i64         ┆ i32       │
+╞═════════════╪═══════════╡
+│ 0           ┆ null      │
+│ 5           ┆ 1         │
+│ 6           ┆ null      │
+│ 7           ┆ null      │
+│ 8           ┆ 1         │
+└─────────────┴───────────┘
+
+--- PRODUCT DEBUG ---
+product_all columns: ['product_id']
+active_products columns: ['product_id', 'is_active']
+after join columns: ['product_id', 'is_active']
+after join sample:
+ shape: (5, 2)
+┌────────────┬───────────┐
+│ product_id ┆ is_active │
+│ ---        ┆ ---       │
+│ i64        ┆ i32       │
+╞════════════╪═══════════╡
+│ 233586     ┆ 1         │
+│ 271487     ┆ null      │
+│ 412563     ┆ null      │
+│ 97134      ┆ null      │
+│ 222919     ┆ null      │
+└────────────┴───────────┘
+
+--- FINAL DATA CHECK ---
+user_df shape: (1145797, 16)
+product_df shape: (338950, 17)
+user churn rate: 0.7336491542568186
+product churn rate: 0.5301843929783154
+DONE.
+Python exit code: 0
+=== SCRIPT FINISHED ===
+Thu Jun 11 21:00:30 CEST 2026

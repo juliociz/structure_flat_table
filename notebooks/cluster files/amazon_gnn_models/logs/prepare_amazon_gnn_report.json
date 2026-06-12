@@ -1,0 +1,199 @@
+{
+    "raw_shapes": {
+        "review": [
+            20862040,
+            7
+        ],
+        "product": [
+            506012,
+            6
+        ],
+        "customer": [
+            1850193,
+            2
+        ]
+    },
+    "cutoff": 1402513920000000,
+    "processed_shapes": {
+        "users": [
+            1850193,
+            10
+        ],
+        "products": [
+            506012,
+            11
+        ],
+        "reviews": [
+            6592542,
+            8
+        ]
+    },
+    "counts": {
+        "n_users": 1850193,
+        "n_products": 506012,
+        "n_reviews": 6592542
+    },
+    "feature_stats": {
+        "rating": {
+            "mean": 4.287888192445342,
+            "std": 1.0488003492355347,
+            "min": 1.0,
+            "max": 5.0
+        },
+        "review_text_length": {
+            "mean": 731.8597925199358,
+            "std": 1017.1029091526456,
+            "min": 1.0,
+            "max": 35094.0
+        },
+        "summary_length": {
+            "mean": 25.078926350787725,
+            "std": 16.843197907756515,
+            "min": 1.0,
+            "max": 149.0
+        }
+    },
+    "time_range": {
+        "min": "2008-01-01 00:00:00",
+        "max": "2014-06-11 00:00:00"
+    },
+    "graph_stats": {
+        "n_user_nodes": 1850193,
+        "n_product_nodes": 506012,
+        "n_review_nodes": 6592542,
+        "n_edges_user_review": 6592542,
+        "n_edges_review_product": 6592542
+    },
+    "degree_stats": {
+        "users": {
+            "mean": 5.7536736437606315,
+            "std": 16.712174852542223,
+            "max": 3580
+        },
+        "products": {
+            "mean": 19.449895264788317,
+            "std": 85.00066831883085,
+            "max": 12366
+        }
+    },
+    "null_counts": {
+        "users": {
+            "customer_id": 0,
+            "customer_name": 67,
+            "mean_rating": 0,
+            "review_count": 0,
+            "verified_ratio": 0,
+            "time_since_last_user": 0,
+            "reviews_last_30d": 0,
+            "reviews_last_90d": 0,
+            "total_reviews": 0,
+            "churn": 0
+        },
+        "products": {
+            "product_id": 0,
+            "price": 0,
+            "category_id": 0,
+            "brand_id": 0,
+            "title_length": 0,
+            "description_length": 0,
+            "time_since_last_product": 0,
+            "reviews_last_30d": 0,
+            "reviews_last_90d": 0,
+            "total_reviews": 0,
+            "churn": 0
+        },
+        "reviews": {
+            "review_id": 0,
+            "customer_id": 0,
+            "product_id": 0,
+            "rating": 0,
+            "verified": 0,
+            "review_text_length": 5,
+            "summary_length": 333,
+            "dt": 0
+        }
+    },
+    "activity_summary": {
+        "reviews_per_user_mean": 5.7536736437606315,
+        "reviews_per_user_max": 3580
+    },
+    "consistency_checks": {
+        "n_unique_users": 1850193,
+        "n_unique_products": 506012
+    },
+    "churn_summary": {
+        "user_churn_rate": 0.7835879824429127,
+        "product_churn_rate": 0.6597985818518138,
+        "user_churn_dist": {
+            "churn": [
+                1,
+                0
+            ],
+            "count": [
+                1449789,
+                400404
+            ]
+        },
+        "product_churn_dist": {
+            "churn": [
+                0,
+                1
+            ],
+            "count": [
+                172146,
+                333866
+            ]
+        }
+    },
+    "user_feature_stats": {
+        "review_count": {
+            "mean": 3.5631644914881853,
+            "std": 13.445052515250772
+        },
+        "mean_rating": {
+            "mean": 2.677865777710569,
+            "std": 2.2014389038085938
+        },
+        "verified_ratio": {
+            "mean": 0.4754418667515252,
+            "std": 0.4657592733021829
+        },
+        "time_since_last_user": {
+            "mean": 18707523628421.47,
+            "std": 33615549171130.4
+        },
+        "reviews_last_30d": {
+            "mean": 0.14731760416345754,
+            "std": 0.7842745428305563
+        },
+        "reviews_last_90d": {
+            "mean": 0.4445941585553507,
+            "std": 1.7529080946323996
+        }
+    },
+    "product_feature_stats": {
+        "price": {
+            "mean": 16.144928855442163,
+            "std": 43.06679085685555
+        },
+        "time_since_last_product": {
+            "mean": 16055441543678.807,
+            "std": 31032877070603.484
+        },
+        "reviews_last_30d": {
+            "mean": 0.5386552097578714,
+            "std": 5.994045083411409
+        },
+        "reviews_last_90d": {
+            "mean": 1.6256235029999289,
+            "std": 16.18158686218548
+        }
+    },
+    "activity_summary_extended": {
+        "users_reviews_last_30d_mean": 0.14731760416345754,
+        "users_reviews_last_90d_mean": 0.4445941585553507,
+        "products_reviews_last_30d_mean": 0.5386552097578714,
+        "products_reviews_last_90d_mean": 1.6256235029999289
+    },
+    "runtime_seconds": 6.1
+}

@@ -1,0 +1,72 @@
+=== JOB START ===
+Thu Jun 11 18:37:30 CEST 2026
+Hostname: node16
+Python: /home/infres/nnaranjo-25/miniconda3/envs/pyg/bin/python
+Python 3.10.20
+=== GPU INFO ===
+Thu Jun 11 18:37:31 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.126.18             Driver Version: 580.126.18     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla P100-PCIE-16GB           Off |   00000000:D8:00.0 Off |                    0 |
+| N/A   34C    P0             35W /  250W |       0MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== HGAT USER ===
+Using device: cuda
+Loading graph...
+=== TIME DEBUG ===
+Min raw: 1199145608019968
+Max raw: 1538092750077952
+Min (sec): 1199145600
+Max (sec): 1538092800
+Reviews in window: 25062
+Subgraph sizes (HGT):
+ users: 17861
+ reviews: 24587
+ products: 1253
+Training HGT (USER-CHURN)...
+[HGT USER-CHURN] Epoch 1 | Loss=0.6827 | AUROC=0.6234
+[HGT USER-CHURN] Epoch 2 | Loss=0.6679 | AUROC=0.7158
+[HGT USER-CHURN] Epoch 3 | Loss=0.6445 | AUROC=0.7312
+[HGT USER-CHURN] Epoch 4 | Loss=0.5963 | AUROC=0.7478
+[HGT USER-CHURN] Epoch 5 | Loss=0.5926 | AUROC=0.6934
+
+HGT report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/hgt_user_churn_report.json
+Training completed.
+=== HGAT ITEM ===
+Using device: cuda
+Loading graph...
+=== TIME DEBUG ===
+Min raw: 1199145608019968
+Max raw: 1538092750077952
+Min (sec): 1199145600
+Max (sec): 1538092800
+Reviews in window: 25062
+Subgraph sizes (HGT):
+ users: 17861
+ reviews: 24587
+ products: 1253
+Training HGT (ITEM-CHURN)...
+[HGT ITEM-CHURN] Epoch 1 | Loss=0.6999 | AUROC=0.2143
+[HGT ITEM-CHURN] Epoch 2 | Loss=0.6948 | AUROC=0.2078
+[HGT ITEM-CHURN] Epoch 3 | Loss=0.6898 | AUROC=0.2015
+[HGT ITEM-CHURN] Epoch 4 | Loss=0.6848 | AUROC=0.1972
+[HGT ITEM-CHURN] Epoch 5 | Loss=0.6796 | AUROC=0.1974
+
+HGT report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/hgt_item_churn_report.json
+Training completed.
+=== JOB END ===
+Thu Jun 11 18:37:53 CEST 2026

@@ -1,78 +1,145 @@
 === ITEM CHURN JOB STARTED ===
 Hostname: nodecpu02
-Date: Wed Jun 10 14:38:21 CEST 2026
+Date: Thu Jun 11 18:47:11 CEST 2026
 Environment: base
 Python: /home/infres/nnaranjo-25/miniconda3/bin/python
 Working dir: /home/infres/nnaranjo-25/churn_project/amazon_flat_models
 
 ================ ITEM CHURN TRAINING =================
 Loading parquet...
-Loaded: (20862040, 42)
-Split done:
-(8846061, 38) (3791577, 38) (8224402, 38)
+Loaded: (338950, 7)
 Encoding categorical columns (robust)...
-Encoding 0/3 → category
 Categorical encoding done
 Final schema before numpy:
-Schema({'rating': Float32, 'verified': Boolean, 'category': Int32, 'brand': Int32, 'price': Float64, 'customer_name': Int32, 'user_time_since_last_event': Int64, 'item_time_since_last_event': Int64, 'target_user_churn': Int8, 'target_item_churn': Int8, 'target_high_rating': Int8, 'target_verified': Int8, 'product_rating_cumsum': Float32, 'product_rating_count': UInt32, 'product_rating_sq_cumsum': Float32, 'product_verified_cumsum': UInt32, 'product_rating_mean': Float64, 'product_verified_mean': Float64, 'product_rating_var': Float64, 'product_rating_std': Float64, 'user_rating_cumsum': Float32, 'user_rating_count': UInt32, 'user_rating_sq_cumsum': Float32, 'user_verified_cumsum': UInt32, 'user_rating_mean': Float64, 'user_verified_mean': Float64, 'user_rating_var': Float64, 'user_rating_std': Float64, 'review_year': Int32, 'review_month': Int8, 'review_dayofweek': Int8, 'review_timestamp': Int64, 'review_text_len': UInt32})
+Schema({'rating_mean': Float32, 'rating_std': Float32, 'verified_ratio': Float64, 'num_reviews': UInt32, 'price_mean': Float64, 'target_item_churn': Int8})
 Converting to numpy...
-Shapes: (8846061, 32)
+Shapes: (338950, 5)
+Split sizes: (237265, 5) (50842, 5) (50843, 5)
 
 === TRAINING RF ===
-Fitting 3 folds for each of 1 candidates, totalling 3 fits
-RF AUROC: 0.9193866056880611
+Fitting 3 folds for each of 4 candidates, totalling 12 fits
+RF AUROC: 0.7467182743942616
 
 === TRAINING XGB ===
-Fitting 3 folds for each of 1 candidates, totalling 3 fits
-XGB AUROC: 0.9315366266576691
+Fitting 3 folds for each of 4 candidates, totalling 12 fits
+XGB AUROC: 0.7471978098793626
 
 === TRAINING LGB ===
-Fitting 3 folds for each of 1 candidates, totalling 3 fits
-[LightGBM] [Info] Number of positive: 812274, number of negative: 5085100
-[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.198745 seconds.
+Fitting 3 folds for each of 4 candidates, totalling 12 fits
+[LightGBM] [Info] Number of positive: 83862, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.001171 seconds.
 You can set `force_row_wise=true` to remove the overhead.
 And if memory is not enough, you can set `force_col_wise=true`.
-[LightGBM] [Info] Total Bins 6158
-[LightGBM] [Info] Number of data points in the train set: 5897374, number of used features: 32
-[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.137735 -> initscore=-1.834232
-[LightGBM] [Info] Start training from score -1.834232
-[LightGBM] [Info] Number of positive: 812273, number of negative: 5085101
-[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.229805 seconds.
+[LightGBM] [Info] Total Bins 1274
+[LightGBM] [Info] Number of data points in the train set: 158176, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530182 -> initscore=0.120873
+[LightGBM] [Info] Start training from score 0.120873
+[LightGBM] [Info] Number of positive: 83863, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.000779 seconds.
 You can set `force_row_wise=true` to remove the overhead.
 And if memory is not enough, you can set `force_col_wise=true`.
-[LightGBM] [Info] Total Bins 6162
-[LightGBM] [Info] Number of data points in the train set: 5897374, number of used features: 32
-[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.137735 -> initscore=-1.834234
-[LightGBM] [Info] Start training from score -1.834234
-[LightGBM] [Info] Number of positive: 812273, number of negative: 5085101
-[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.230233 seconds.
+[LightGBM] [Info] Total Bins 1270
+[LightGBM] [Info] Number of data points in the train set: 158177, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530185 -> initscore=0.120885
+[LightGBM] [Info] Start training from score 0.120885
+[LightGBM] [Info] Number of positive: 83863, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.000794 seconds.
 You can set `force_row_wise=true` to remove the overhead.
 And if memory is not enough, you can set `force_col_wise=true`.
-[LightGBM] [Info] Total Bins 6163
-[LightGBM] [Info] Number of data points in the train set: 5897374, number of used features: 32
-[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.137735 -> initscore=-1.834234
-[LightGBM] [Info] Start training from score -1.834234
-[LightGBM] [Info] Number of positive: 1218410, number of negative: 7627651
-[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.343750 seconds.
+[LightGBM] [Info] Total Bins 1274
+[LightGBM] [Info] Number of data points in the train set: 158177, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530185 -> initscore=0.120885
+[LightGBM] [Info] Start training from score 0.120885
+[LightGBM] [Info] Number of positive: 83862, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.001120 seconds.
 You can set `force_row_wise=true` to remove the overhead.
 And if memory is not enough, you can set `force_col_wise=true`.
-[LightGBM] [Info] Total Bins 6162
-[LightGBM] [Info] Number of data points in the train set: 8846061, number of used features: 32
-[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.137735 -> initscore=-1.834233
-[LightGBM] [Info] Start training from score -1.834233
-LGB AUROC: 0.9304740945325742
+[LightGBM] [Info] Total Bins 1274
+[LightGBM] [Info] Number of data points in the train set: 158176, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530182 -> initscore=0.120873
+[LightGBM] [Info] Start training from score 0.120873
+[LightGBM] [Info] Number of positive: 83863, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.000805 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 1270
+[LightGBM] [Info] Number of data points in the train set: 158177, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530185 -> initscore=0.120885
+[LightGBM] [Info] Start training from score 0.120885
+[LightGBM] [Info] Number of positive: 83863, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.000811 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 1274
+[LightGBM] [Info] Number of data points in the train set: 158177, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530185 -> initscore=0.120885
+[LightGBM] [Info] Start training from score 0.120885
+[LightGBM] [Info] Number of positive: 83862, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.001131 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 1274
+[LightGBM] [Info] Number of data points in the train set: 158176, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530182 -> initscore=0.120873
+[LightGBM] [Info] Start training from score 0.120873
+[LightGBM] [Info] Number of positive: 83863, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.000787 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 1270
+[LightGBM] [Info] Number of data points in the train set: 158177, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530185 -> initscore=0.120885
+[LightGBM] [Info] Start training from score 0.120885
+[LightGBM] [Info] Number of positive: 83863, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.000803 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 1274
+[LightGBM] [Info] Number of data points in the train set: 158177, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530185 -> initscore=0.120885
+[LightGBM] [Info] Start training from score 0.120885
+[LightGBM] [Info] Number of positive: 83862, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.001134 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 1274
+[LightGBM] [Info] Number of data points in the train set: 158176, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530182 -> initscore=0.120873
+[LightGBM] [Info] Start training from score 0.120873
+[LightGBM] [Info] Number of positive: 83863, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.000793 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 1270
+[LightGBM] [Info] Number of data points in the train set: 158177, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530185 -> initscore=0.120885
+[LightGBM] [Info] Start training from score 0.120885
+[LightGBM] [Info] Number of positive: 83863, number of negative: 74314
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.000680 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 1274
+[LightGBM] [Info] Number of data points in the train set: 158177, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530185 -> initscore=0.120885
+[LightGBM] [Info] Start training from score 0.120885
+[LightGBM] [Info] Number of positive: 125794, number of negative: 111471
+[LightGBM] [Info] Auto-choosing row-wise multi-threading, the overhead of testing was 0.001499 seconds.
+You can set `force_row_wise=true` to remove the overhead.
+And if memory is not enough, you can set `force_col_wise=true`.
+[LightGBM] [Info] Total Bins 1274
+[LightGBM] [Info] Number of data points in the train set: 237265, number of used features: 5
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.530184 -> initscore=0.120881
+[LightGBM] [Info] Start training from score 0.120881
+LGB AUROC: 0.7471653111343033
 
 === TRAINING CAT ===
-Fitting 3 folds for each of 1 candidates, totalling 3 fits
-CAT AUROC: 0.9306676418493822
+Fitting 3 folds for each of 2 candidates, totalling 6 fits
+CAT AUROC: 0.7452553812423823
 Selecting best model...
-Available models keys: ['RandomForest', 'XGBoost', 'LightGBM', 'CatBoost']
-Report keys: ['RandomForest', 'XGBoost', 'LightGBM', 'CatBoost']
-Best model according to validation: XGBoost
 Best model: XGBoost
 Evaluating test...
 Saving report...
 Saved: /home/infres/nnaranjo-25/churn_project/amazon_flat_models/src/../results/item_churn/item_churn_relbench_report.json
 DONE.
 === JOB FINISHED ===
-Wed Jun 10 17:45:41 CEST 2026
+Thu Jun 11 18:51:42 CEST 2026

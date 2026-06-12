@@ -147,7 +147,7 @@ def main():
         review_past.group_by("customer_id")
         .agg([
             pl.col("rating").mean().alias("mean_rating"),
-            pl.col("rating").len().alias("review_count"),
+            pl.col("rating").count().alias("review_count"),
             pl.col("verified").cast(pl.Int8).mean().alias("verified_ratio")
         ])
     )
@@ -358,8 +358,8 @@ def main():
         "n_edges_review_product": int(edge_review_product.shape[0]),
     }
 
-    user_degree = edge_user_review.group_by("customer_id").len()
-    product_degree = edge_review_product.group_by("product_id").len()
+    user_degree = edge_user_review.group_by("customer_id").count()
+    product_degree = edge_review_product.group_by("product_id").count()
 
     report["degree_stats"] = {
         "users": {

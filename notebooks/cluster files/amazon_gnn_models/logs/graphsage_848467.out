@@ -1,0 +1,57 @@
+=== JOB START ===
+Fri Jun 12 00:03:56 CEST 2026
+Hostname: node16
+Python: /home/infres/nnaranjo-25/miniconda3/envs/pyg/bin/python
+Python 3.10.20
+=== GraphSAGE USER ===
+Using device: cuda
+Loading graph...
+Normalizing (train-only)...
+Normalization done.
+Pos weight: 0.321869820356369
+Training GraphSAGE (USER-CHURN)...
+[Epoch 1] Loss=0.3109 | Train AUC=0.6790 | Val AUC=0.6522
+[Epoch 2] Loss=0.3080 | Train AUC=0.6847 | Val AUC=0.6553
+[Epoch 3] Loss=0.3077 | Train AUC=0.6855 | Val AUC=0.6571
+[Epoch 4] Loss=0.3070 | Train AUC=0.6870 | Val AUC=0.6585
+[Epoch 5] Loss=0.3066 | Train AUC=0.6880 | Val AUC=0.6597
+[Epoch 6] Loss=0.3065 | Train AUC=0.6887 | Val AUC=0.6602
+[Epoch 7] Loss=0.3061 | Train AUC=0.6891 | Val AUC=0.6607
+[Epoch 8] Loss=0.3059 | Train AUC=0.6901 | Val AUC=0.6612
+[Epoch 9] Loss=0.3057 | Train AUC=0.6901 | Val AUC=0.6618
+[Epoch 10] Loss=0.3057 | Train AUC=0.6905 | Val AUC=0.6621
+[Epoch 11] Loss=0.3054 | Train AUC=0.6910 | Val AUC=0.6626
+[Epoch 12] Loss=0.3053 | Train AUC=0.6914 | Val AUC=0.6628
+[Epoch 13] Loss=0.3052 | Train AUC=0.6918 | Val AUC=0.6629
+[Epoch 14] Loss=0.3052 | Train AUC=0.6916 | Val AUC=0.6630
+[Epoch 15] Loss=0.3051 | Train AUC=0.6920 | Val AUC=0.6631
+
+GraphSAGE USER report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/graphsage_user_churn_report.json
+Training completed.
+=== GraphSAGE ITEM ===
+Using device: cuda
+Loading graph...
+Normalizing (train-only)...
+Normalization done.
+Pos weight: 0.6155807375907898
+Training GraphSAGE (ITEM-CHURN)...
+[Epoch 1] Loss=0.4272 | Train AUC=0.7837 | Val AUC=0.8181
+[Epoch 2] Loss=0.4017 | Train AUC=0.8091 | Val AUC=0.8208
+[Epoch 3] Loss=0.3984 | Train AUC=0.8115 | Val AUC=0.8223
+[Epoch 4] Loss=0.3959 | Train AUC=0.8138 | Val AUC=0.8239
+[Epoch 5] Loss=0.3936 | Train AUC=0.8157 | Val AUC=0.8278
+[Epoch 6] Loss=0.3920 | Train AUC=0.8172 | Val AUC=0.8296
+[Epoch 7] Loss=0.3906 | Train AUC=0.8183 | Val AUC=0.8322
+[Epoch 8] Loss=0.3894 | Train AUC=0.8193 | Val AUC=0.8340
+[Epoch 9] Loss=0.3885 | Train AUC=0.8202 | Val AUC=0.8348
+[Epoch 10] Loss=0.3875 | Train AUC=0.8209 | Val AUC=0.8351
+[Epoch 11] Loss=0.3866 | Train AUC=0.8216 | Val AUC=0.8355
+[Epoch 12] Loss=0.3860 | Train AUC=0.8221 | Val AUC=0.8358
+[Epoch 13] Loss=0.3854 | Train AUC=0.8227 | Val AUC=0.8358
+[Epoch 14] Loss=0.3850 | Train AUC=0.8232 | Val AUC=0.8356
+[Epoch 15] Loss=0.3845 | Train AUC=0.8234 | Val AUC=0.8364
+
+GraphSAGE report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/graphsage_item_churn_report.json
+Training completed.
+=== JOB END ===
+Fri Jun 12 00:07:41 CEST 2026

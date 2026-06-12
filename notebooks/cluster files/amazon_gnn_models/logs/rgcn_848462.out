@@ -1,0 +1,40 @@
+=== JOB START ===
+Thu Jun 11 23:58:36 CEST 2026
+Hostname: node16
+Python: /home/infres/nnaranjo-25/miniconda3/envs/pyg/bin/python
+Python 3.10.20
+=== GPU INFO ===
+Thu Jun 11 23:58:38 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.126.18             Driver Version: 580.126.18     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla P100-PCIE-16GB           Off |   00000000:3B:00.0 Off |                    0 |
+| N/A   33C    P0             36W /  250W |       0MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== RGCN USER ===
+Using device: cuda
+Loading graph...
+Normalizing (train-only)...
+Normalization done.
+Training R-GCN (USER-CHURN)...
+=== RGCN ITEM ===
+Using device: cuda
+Loading graph...
+Normalizing (train-only)...
+Normalization done.
+Training R-GCN...
+=== JOB END ===
+Thu Jun 11 23:58:55 CEST 2026

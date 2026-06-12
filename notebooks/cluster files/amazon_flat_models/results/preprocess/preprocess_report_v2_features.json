@@ -1,0 +1,39 @@
+{
+    "n_users": 1145797,
+    "n_products": 338950,
+    "user_churn_dist": {
+        "target_user_churn": [
+            1,
+            0
+        ],
+        "count": [
+            840613,
+            305184
+        ]
+    },
+    "item_churn_dist": {
+        "target_item_churn": [
+            0,
+            1
+        ],
+        "count": [
+            159244,
+            179706
+        ]
+    },
+    "user_churn_rate": 0.7336491542568186,
+    "item_churn_rate": 0.5301843929783154,
+    "feature_summary": {
+        "user_rating_mean_avg": 4.324124183306162,
+        "user_rating_mean_std": 0.8408687114715576,
+        "product_rating_mean_avg": 4.313496448773166,
+        "product_rating_mean_std": 0.6312779188156128
+    },
+    "time_range": {
+        "min": "2008-01-01 00:00:00",
+        "max": "2018-09-28 00:00:00"
+    },
+    "cutoff": 1402513920000000,
+    "window_days": 90,
+    "runtime_sec": 29.86
+}

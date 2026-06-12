@@ -1,0 +1,30 @@
+=== ITEM CHURN JOB STARTED ===
+Hostname: nodecpu02
+Date: Thu Jun 11 21:22:37 CEST 2026
+Environment: base
+Python: /home/infres/nnaranjo-25/miniconda3/bin/python
+Working dir: /home/infres/nnaranjo-25/churn_project/amazon_flat_models
+
+================ ITEM CHURN TRAINING =================
+Loading parquet...
+Loaded: (338950, 17)
+Encoding categorical columns (robust)...
+Categorical encoding done
+Final schema before numpy:
+Schema({'rating_mean': Float32, 'rating_std': Float32, 'verified_ratio': Float64, 'num_reviews': UInt32, 'price_mean': Float64, 'item_lifespan_days': Int64, 'reviews_per_day': Float64, 'avg_gap': Float64, 'std_gap': Float64, 'reviews_last_30d': UInt32, 'reviews_last_90d': UInt32, 'last5_rating_mean': Float32, 'last5_verified_ratio': Float64, 'last_rating': Float32, 'recency_days': Int64, 'target_item_churn': Int8})
+Converting to numpy...
+Shapes: (338950, 15)
+Split sizes: (237265, 15) (50842, 15) (50843, 15)
+
+=== TRAINING RF ===
+Fitting 3 folds for each of 36 candidates, totalling 108 fits
+RF AUROC: 0.7890623608999353
+
+=== TRAINING XGB ===
+Fitting 3 folds for each of 96 candidates, totalling 288 fits
+XGB AUROC: 0.7899003633671872
+
+=== TRAINING LGB ===
+Fitting 3 folds for each of 48 candidates, totalling 144 fits
+=== JOB FINISHED ===
+Thu Jun 11 23:55:31 CEST 2026

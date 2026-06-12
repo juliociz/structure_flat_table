@@ -1,65 +1,39 @@
 {
-    "shape": [
-        20862040,
-        42
-    ],
-    "target_user_churn_dist": {
+    "n_users": 1145797,
+    "n_products": 338950,
+    "user_churn_dist": {
         "target_user_churn": [
             0,
             1
         ],
         "count": [
-            14308537,
-            6553503
+            305184,
+            840613
         ]
     },
-    "target_item_churn_dist": {
+    "item_churn_dist": {
         "target_item_churn": [
-            1,
-            0
+            0,
+            1
         ],
         "count": [
-            2494692,
-            18367348
+            159244,
+            179706
         ]
     },
-    "target_user_churn_rate": 0.3141352907002383,
-    "target_item_churn_rate": 0.11958044371499624,
+    "user_churn_rate": 0.7336491542568186,
+    "item_churn_rate": 0.5301843929783154,
+    "feature_summary": {
+        "user_rating_mean_avg": 4.324124183306162,
+        "user_rating_mean_std": 0.8408687114715576,
+        "product_rating_mean_avg": 4.313496448773166,
+        "product_rating_mean_std": 0.6312779188156128
+    },
     "time_range": {
         "min": "2008-01-01 00:00:00",
         "max": "2018-09-28 00:00:00"
     },
-    "feature_summary": {
-        "user_time_since_last_event": {
-            "mean": 9085452.308275826,
-            "std": 20847078.832312405,
-            "min": 0.0,
-            "max": 330912000.0
-        },
-        "item_time_since_last_event": {
-            "mean": 3470299.965188326,
-            "std": 11764200.508763283,
-            "min": 0.0,
-            "max": 321494400.0
-        },
-        "user_rating_mean": {
-            "mean": 4.395177904621933,
-            "std": 0.6552576292308714,
-            "min": 1.0,
-            "max": 5.0
-        },
-        "product_rating_mean": {
-            "mean": 4.398622500578932,
-            "std": 0.435139091780616,
-            "min": 1.0,
-            "max": 5.0
-        }
-    },
-    "null_counts": {
-        "user_time_since_last_event": 1815811,
-        "item_time_since_last_event": 503927
-    },
-    "n_users": 1815811,
-    "n_items": 503927,
-    "runtime_sec": 65.21
+    "cutoff": 1402513920000000,
+    "window_days": 90,
+    "runtime_sec": 45.86
 }

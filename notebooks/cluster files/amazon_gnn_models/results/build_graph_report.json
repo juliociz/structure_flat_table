@@ -1,0 +1,68 @@
+{
+    "feature_shapes": {
+        "user_features": 6,
+        "product_features": 8,
+        "review_features": 5
+    },
+    "feature_distribution_after_norm": {
+        "user_mean": 6.193047852320888e-08,
+        "user_std": 0.9999990463256836,
+        "product_mean": -8.684638785894094e-09,
+        "product_std": 0.9999991059303284,
+        "review_mean": NaN,
+        "review_std": NaN
+    },
+    "churn": {
+        "user_distribution": {
+            "churn": [
+                0,
+                1
+            ],
+            "count": [
+                400404,
+                1449789
+            ]
+        },
+        "item_distribution": {
+            "churn": [
+                1,
+                0
+            ],
+            "count": [
+                333866,
+                172146
+            ]
+        },
+        "user_churn_rate": 0.7835879921913147,
+        "item_churn_rate": 0.6597985625267029
+    },
+    "graph_stats": {
+        "n_user_nodes": 1850193,
+        "n_product_nodes": 506012,
+        "n_review_nodes": 6592542,
+        "n_edges_user_review": 6592542,
+        "n_edges_review_product": 6592542
+    },
+    "graph_density": {
+        "user_review_density": 3.5631644914881853,
+        "review_product_density": 13.028430155806582
+    },
+    "degree_stats": {
+        "users": {
+            "mean": 5.7536736437606315,
+            "std": 16.71217485254224,
+            "max": 3580
+        },
+        "products": {
+            "mean": 19.449895264788317,
+            "std": 85.00066831883073,
+            "max": 12366
+        }
+    },
+    "splits": {
+        "train_size": 1295135,
+        "val_size": 277529,
+        "test_size": 277529
+    },
+    "runtime_sec": 2.48
+}

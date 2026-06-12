@@ -1,0 +1,20 @@
+=== USER CHURN JOB STARTED ===
+Hostname: nodecpu02
+Date: Thu Jun 11 21:22:42 CEST 2026
+Environment: base
+Python: /home/infres/nnaranjo-25/miniconda3/bin/python
+Working dir: /home/infres/nnaranjo-25/churn_project/amazon_flat_models
+
+================ USER CHURN TRAINING =================
+Loading parquet...
+Loaded: (1145797, 16)
+Encoding categorical columns (robust)...
+Categorical encoding done 
+Final schema before numpy:
+Schema({'rating_mean': Float32, 'rating_std': Float32, 'verified_ratio': Float64, 'num_reviews': UInt32, 'user_lifespan_days': Int64, 'reviews_per_day': Float64, 'avg_gap': Float64, 'std_gap': Float64, 'reviews_last_30d': UInt32, 'reviews_last_90d': UInt32, 'last5_rating_mean': Float32, 'last5_verified_ratio': Float64, 'last_rating': Float32, 'recency_days': Int64, 'target_user_churn': Int8})
+Converting to numpy...
+Shapes: (1145797, 14)
+Split sizes: (802057, 14) (171870, 14) (171870, 14)
+
+=== TRAINING RF ===
+Fitting 3 folds for each of 36 candidates, totalling 108 fits

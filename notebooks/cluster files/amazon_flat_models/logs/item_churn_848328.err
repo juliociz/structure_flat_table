@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/churn_project/amazon_flat_models/src/train_item_churn.py", line 236, in <module>
+    model, metrics = train_model(LGBMClassifier(), lgb_params, "LGB")
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/infres/nnaranjo-25/churn_project/amazon_flat_models/src/train_item_churn.py", line 155, in train_model
+    search.fit(
+    ~~~~~~~~~~^
+        X_train, y_train,
+        ^^^^^^^^^^^^^^^^^
+        eval_set=[(X_val, y_val)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        verbose=False
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/base.py", line 1336, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/model_selection/_search.py", line 1053, in fit
+    self._run_search(evaluate_candidates)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/model_selection/_search.py", line 1612, in _run_search
+    evaluate_candidates(ParameterGrid(self.param_grid))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/model_selection/_search.py", line 1030, in evaluate_candidates
+    _warn_or_raise_about_fit_failures(out, self.error_score)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/model_selection/_validation.py", line 479, in _warn_or_raise_about_fit_failures
+    raise ValueError(all_fits_failed_message)
+ValueError: 
+All the 144 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+144 fits failed with the following error:
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/model_selection/_validation.py", line 833, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: LGBMClassifier.fit() got an unexpected keyword argument 'verbose'
+

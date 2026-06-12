@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=user_churn
-#SBATCH --output=/home/infres/nnaranjo-25/churn_project/amazon_flat_models/logs/user_churn.out
-#SBATCH --error=/home/infres/nnaranjo-25/churn_project/amazon_flat_models/logs/user_churn.err
+#SBATCH --output=/home/infres/nnaranjo-25/churn_project/amazon_flat_models/logs/user_churn_%j.out
+#SBATCH --error=/home/infres/nnaranjo-25/churn_project/amazon_flat_models/logs/user_churn_%j.err
 #SBATCH --partition=cpu-high
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G

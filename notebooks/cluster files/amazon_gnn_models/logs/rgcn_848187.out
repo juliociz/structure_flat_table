@@ -1,0 +1,76 @@
+=== JOB START ===
+Thu Jun 11 18:37:06 CEST 2026
+Hostname: node16
+Python: /home/infres/nnaranjo-25/miniconda3/envs/pyg/bin/python
+Python 3.10.20
+=== GPU INFO ===
+Thu Jun 11 18:37:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.126.18             Driver Version: 580.126.18     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla P100-PCIE-16GB           Off |   00000000:D8:00.0 Off |                    0 |
+| N/A   36C    P0             32W /  250W |       0MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== RGCN USER ===
+Using device: cuda
+Loading graph...
+=== TIME DEBUG ===
+Min raw: 1199145608019968
+Max raw: 1538092750077952
+Min (sec): 1199145600
+Max (sec): 1538092800
+Reviews in window: 25062
+Subgraph sizes (R-GCN):
+ users: 17861
+ reviews: 24587
+ products: 1253
+DEBUG: after filter_subgraph and normalization
+ users: 17861
+ reviews: 24587
+ products: 1253
+Training R-GCN for USER-CHURN...
+[R-GCN USER-CHURN] Epoch 1 | Loss=0.7000 | AUROC=0.4419
+[R-GCN USER-CHURN] Epoch 2 | Loss=0.6961 | AUROC=0.4528
+[R-GCN USER-CHURN] Epoch 3 | Loss=0.6922 | AUROC=0.4646
+[R-GCN USER-CHURN] Epoch 4 | Loss=0.6883 | AUROC=0.4771
+[R-GCN USER-CHURN] Epoch 5 | Loss=0.6844 | AUROC=0.4905
+
+R-GCN report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/rgcn_user_churn_report.json
+Training completed.
+=== RGCN ITEM ===
+Using device: cuda
+Loading graph...
+=== TIME DEBUG ===
+Min raw: 1199145608019968
+Max raw: 1538092750077952
+Min (sec): 1199145600
+Max (sec): 1538092800
+Reviews in window: 25062
+Subgraph sizes (R-GCN):
+ users: 17861
+ reviews: 24587
+ products: 1253
+Training R-GCN for ITEM-CHURN...
+[R-GCN ITEM-CHURN] Epoch 1 | Loss=0.6862 | AUROC=0.4139
+[R-GCN ITEM-CHURN] Epoch 2 | Loss=0.6724 | AUROC=0.4102
+[R-GCN ITEM-CHURN] Epoch 3 | Loss=0.6589 | AUROC=0.4038
+[R-GCN ITEM-CHURN] Epoch 4 | Loss=0.6457 | AUROC=0.3998
+[R-GCN ITEM-CHURN] Epoch 5 | Loss=0.6327 | AUROC=0.3999
+
+R-GCN report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/rgcn_item_churn_report.json
+Training completed.
+=== JOB END ===
+Thu Jun 11 18:37:29 CEST 2026

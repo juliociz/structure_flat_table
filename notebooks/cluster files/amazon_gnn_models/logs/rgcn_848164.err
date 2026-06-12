@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_user.py", line 262, in <module>
+    train_rgcn_user_churn()
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_user.py", line 172, in train_rgcn_user_churn
+    sub = filter_subgraph(data, window_days=90, top_k=10)
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_user.py", line 41, in filter_subgraph
+    raise RuntimeError("No reviews found in the selected temporal window.")
+RuntimeError: No reviews found in the selected temporal window.
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_item.py", line 261, in <module>
+    train_rgcn_item_churn()
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_item.py", line 171, in train_rgcn_item_churn
+    sub = filter_subgraph(data, window_days=90, top_k=10)
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_item.py", line 40, in filter_subgraph
+    raise RuntimeError("No reviews found in the selected temporal window.")
+RuntimeError: No reviews found in the selected temporal window.

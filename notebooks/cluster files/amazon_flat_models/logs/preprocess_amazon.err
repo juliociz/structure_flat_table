@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/churn_project/amazon_flat_models/src/preprocess_amazon.py", line 386, in <module>
+    main()
+    ~~~~^^
+  File "/home/infres/nnaranjo-25/churn_project/amazon_flat_models/src/preprocess_amazon.py", line 89, in main
+    cutoff_dt = pl.from_epoch(cutoff, time_unit="us")
+  File "/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/polars/functions/lazy.py", line 2653, in from_epoch
+    column = pl.Series(column)
+  File "/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/polars/series/series.py", line 370, in __init__
+    raise TypeError(msg)
+TypeError: Series constructor called with unsupported type 'int' for the `values` parameter

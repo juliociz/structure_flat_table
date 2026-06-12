@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_graphsage_item_churn.py", line 348, in <module>
+    train_graphsage_item_churn()
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_graphsage_item_churn.py", line 112, in train_graphsage_item_churn
+    "train_size": int(sub["product"].train_mask.sum()),
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch_geometric/data/storage.py", line 96, in __getattr__
+    raise AttributeError(
+AttributeError: 'NodeStorage' object has no attribute 'train_mask'

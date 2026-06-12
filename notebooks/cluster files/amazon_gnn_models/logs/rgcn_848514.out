@@ -1,0 +1,76 @@
+=== JOB START ===
+Fri Jun 12 03:17:20 CEST 2026
+Hostname: node46
+Python: /home/infres/nnaranjo-25/miniconda3/envs/pyg/bin/python
+Python 3.10.20
+=== GPU INFO ===
+Fri Jun 12 03:17:22 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.126.18             Driver Version: 580.126.18     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla P100-PCIE-16GB           Off |   00000000:82:00.0 Off |                    0 |
+| N/A   29C    P0             24W /  250W |       0MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== RGCN USER ===
+Using device: cuda
+Loading graph...
+Normalizing (train-only)...
+Normalization done.
+Training R-GCN (USER-CHURN)...
+[Epoch 1] Loss=0.5124 | Train AUC=0.6719 | Val AUC=0.6489
+[Epoch 2] Loss=0.5088 | Train AUC=0.6848 | Val AUC=0.6535
+[Epoch 3] Loss=0.4831 | Train AUC=0.6856 | Val AUC=0.6530
+[Epoch 4] Loss=0.5154 | Train AUC=0.6859 | Val AUC=0.6520
+[Epoch 5] Loss=0.4969 | Train AUC=0.6862 | Val AUC=0.6538
+[Epoch 6] Loss=0.5329 | Train AUC=0.6863 | Val AUC=0.6540
+[Epoch 7] Loss=0.5236 | Train AUC=0.6864 | Val AUC=0.6534
+[Epoch 8] Loss=0.5223 | Train AUC=0.6864 | Val AUC=0.6534
+[Epoch 9] Loss=0.5096 | Train AUC=0.6867 | Val AUC=0.6534
+[Epoch 10] Loss=0.4985 | Train AUC=0.6864 | Val AUC=0.6542
+[Epoch 11] Loss=0.5018 | Train AUC=0.6867 | Val AUC=0.6546
+[Epoch 12] Loss=0.4747 | Train AUC=0.6865 | Val AUC=0.6542
+[Epoch 13] Loss=0.5311 | Train AUC=0.6868 | Val AUC=0.6545
+[Epoch 14] Loss=0.5301 | Train AUC=0.6867 | Val AUC=0.6548
+[Epoch 15] Loss=0.4552 | Train AUC=0.6866 | Val AUC=0.6540
+
+R-GCN USER report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/rgcn_user_churn_report.json
+Training completed.
+=== RGCN ITEM ===
+Using device: cuda
+Loading graph...
+Normalizing (train-only)...
+Normalization done.
+Training R-GCN...
+[Epoch 1] Loss=0.4910 | Train AUC=0.7819 | Val AUC=0.8234
+[Epoch 2] Loss=0.4688 | Train AUC=0.8118 | Val AUC=0.8225
+[Epoch 3] Loss=0.5184 | Train AUC=0.8134 | Val AUC=0.8222
+[Epoch 4] Loss=0.5249 | Train AUC=0.8143 | Val AUC=0.8258
+[Epoch 5] Loss=0.5013 | Train AUC=0.8152 | Val AUC=0.8245
+[Epoch 6] Loss=0.4633 | Train AUC=0.8158 | Val AUC=0.8241
+[Epoch 7] Loss=0.4908 | Train AUC=0.8165 | Val AUC=0.8240
+[Epoch 8] Loss=0.5124 | Train AUC=0.8174 | Val AUC=0.8248
+[Epoch 9] Loss=0.4397 | Train AUC=0.8182 | Val AUC=0.8260
+[Epoch 10] Loss=0.5117 | Train AUC=0.8186 | Val AUC=0.8297
+[Epoch 11] Loss=0.5171 | Train AUC=0.8193 | Val AUC=0.8296
+[Epoch 12] Loss=0.4898 | Train AUC=0.8197 | Val AUC=0.8258
+[Epoch 13] Loss=0.4755 | Train AUC=0.8203 | Val AUC=0.8286
+[Epoch 14] Loss=0.4997 | Train AUC=0.8206 | Val AUC=0.8256
+[Epoch 15] Loss=0.5034 | Train AUC=0.8207 | Val AUC=0.8278
+
+R-GCN ITEM report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/rgcn_item_churn_report.json
+Training completed.
+=== JOB END ===
+Fri Jun 12 03:23:19 CEST 2026

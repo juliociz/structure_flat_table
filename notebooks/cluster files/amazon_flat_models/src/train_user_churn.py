@@ -9,6 +9,11 @@ from sklearn.model_selection import GridSearchCV, train_test_split
 from xgboost import XGBClassifier
 from lightgbm import LGBMClassifier
 from catboost import CatBoostClassifier
+import warnings
+
+warnings.filterwarnings("ignore", category=UserWarning, module="xgboost")
+warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
+
 
 from sklearn.metrics import (
     roc_auc_score,
@@ -232,8 +237,7 @@ report["models"]["RandomForest"] = metrics
 
 model, metrics = train_model(XGBClassifier(
     tree_method="hist",
-    eval_metric="auc",
-    use_label_encoder=False
+    eval_metric="auc"
 ), xgb_params, "XGB")
 models["XGBoost"] = model
 report["models"]["XGBoost"] = metrics

@@ -1,0 +1,154 @@
+{
+    "meta": {
+        "model_name": "hgt_user_churn",
+        "timestamp": 1781217363,
+        "device": "cuda",
+        "framework": "PyTorch Geometric"
+    },
+    "config": {
+        "model": "HGT",
+        "task": "user_churn",
+        "hidden_dim": 64,
+        "num_heads": 4,
+        "num_layers": 2,
+        "epochs": 15,
+        "learning_rate": 0.0005,
+        "batch_size": 2048,
+        "num_neighbors": [
+            15,
+            10
+        ]
+    },
+    "dataset": {
+        "num_users": 1850193,
+        "num_items": 506012,
+        "num_reviews": 6592542,
+        "label_distribution": {
+            "mean": 0.7835879921913147,
+            "counts": {
+                "0": 400404,
+                "1": 1449789
+            }
+        }
+    },
+    "splits": {
+        "train_size": 1295135,
+        "val_size": 277529,
+        "test_size": 277529
+    },
+    "training": {
+        "epochs": [
+            {
+                "epoch": 1,
+                "loss": 0.3135380269249774,
+                "train_auroc": 0.6713550168290794,
+                "val_auroc": 0.6514086875717411
+            },
+            {
+                "epoch": 2,
+                "loss": 0.3072773166961235,
+                "train_auroc": 0.6864000682625871,
+                "val_auroc": 0.6570555652141286
+            },
+            {
+                "epoch": 3,
+                "loss": 0.30643779806334215,
+                "train_auroc": 0.6882651490017647,
+                "val_auroc": 0.6590739470205513
+            },
+            {
+                "epoch": 4,
+                "loss": 0.30608764026530855,
+                "train_auroc": 0.6891977895859797,
+                "val_auroc": 0.6598900130069845
+            },
+            {
+                "epoch": 5,
+                "loss": 0.3058341831826591,
+                "train_auroc": 0.6896757557233687,
+                "val_auroc": 0.6602203060012106
+            },
+            {
+                "epoch": 6,
+                "loss": 0.30554593752109954,
+                "train_auroc": 0.6903675555512575,
+                "val_auroc": 0.6607254366250106
+            },
+            {
+                "epoch": 7,
+                "loss": 0.30561574089118776,
+                "train_auroc": 0.6903099712761763,
+                "val_auroc": 0.6607684360709702
+            },
+            {
+                "epoch": 8,
+                "loss": 0.30548868387296807,
+                "train_auroc": 0.6907023116348544,
+                "val_auroc": 0.6611490244031482
+            },
+            {
+                "epoch": 9,
+                "loss": 0.305310901022416,
+                "train_auroc": 0.6911622338576634,
+                "val_auroc": 0.661169831105586
+            },
+            {
+                "epoch": 10,
+                "loss": 0.30518545575779255,
+                "train_auroc": 0.6916219930272021,
+                "val_auroc": 0.6612379730264833
+            },
+            {
+                "epoch": 11,
+                "loss": 0.3050908142147097,
+                "train_auroc": 0.6918505945255475,
+                "val_auroc": 0.6611828852790065
+            },
+            {
+                "epoch": 12,
+                "loss": 0.30506975603957714,
+                "train_auroc": 0.6919619155146864,
+                "val_auroc": 0.6614471965461495
+            },
+            {
+                "epoch": 13,
+                "loss": 0.30501149456150695,
+                "train_auroc": 0.6921512825361997,
+                "val_auroc": 0.6615096251567821
+            },
+            {
+                "epoch": 14,
+                "loss": 0.30496203839591823,
+                "train_auroc": 0.6922314796237671,
+                "val_auroc": 0.6616634701943401
+            },
+            {
+                "epoch": 15,
+                "loss": 0.30493101722312516,
+                "train_auroc": 0.692325266255774,
+                "val_auroc": 0.6617148260364986
+            }
+        ]
+    },
+    "evaluation": {
+        "val": {
+            "best_auroc": 0.6617148260364986,
+            "best_epoch": 15
+        },
+        "test": {
+            "auroc": 0.6500371151430083,
+            "num_samples": 277529
+        }
+    },
+    "diagnostics": {
+        "prediction_stats": {
+            "mean": 0.6061833500862122,
+            "std": 0.09928371757268906,
+            "min": 0.00503715081140399,
+            "max": 0.9797825217247009
+        }
+    },
+    "runtime": {
+        "total_seconds": 281.1
+    }
+}

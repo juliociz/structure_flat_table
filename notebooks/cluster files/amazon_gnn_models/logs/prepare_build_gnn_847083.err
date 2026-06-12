@@ -1,4 +1,0 @@
-/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/prepare_amazon_gnn.py:206: DeprecationWarning: `GroupBy.count` was renamed; use `GroupBy.len` instead
-  user_degree = edge_user_review.group_by("customer_id").count()
-/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/prepare_amazon_gnn.py:207: DeprecationWarning: `GroupBy.count` was renamed; use `GroupBy.len` instead
-  product_degree = edge_review_product.group_by("product_id").count()

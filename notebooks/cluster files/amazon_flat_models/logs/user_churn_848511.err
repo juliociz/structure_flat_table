@@ -1,0 +1,1446 @@
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:42:15] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:42:19] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:42:24] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:42:29] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:42:34] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:42:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:42:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:42:52] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:43:01] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:43:10] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:43:19] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:43:28] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:43:37] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:43:41] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:43:46] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:43:51] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:43:56] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:44:00] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:44:05] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:44:14] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:44:23] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:44:33] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:44:41] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:44:50] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:44:59] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:45:05] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:45:10] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:45:16] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:45:22] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:45:27] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:45:33] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:45:44] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:45:55] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:46:06] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:46:16] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:46:26] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:46:36] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:46:42] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:46:48] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:46:54] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:46:59] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:47:05] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:47:10] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:47:21] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:47:32] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:47:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:47:53] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:48:03] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:48:13] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:48:20] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:48:27] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:48:34] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:48:40] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:48:47] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:48:53] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:49:06] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:49:18] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:49:31] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:49:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:49:55] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:50:07] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:50:13] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:50:20] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:50:27] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:50:33] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:50:40] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:50:46] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:50:59] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:51:11] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:51:24] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:51:36] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:51:47] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:51:59] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:52:04] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:52:08] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:52:13] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:52:18] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:52:22] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:52:27] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:52:36] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:52:45] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:52:54] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:02] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:11] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:20] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:24] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:29] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:34] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:48] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:53:57] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:54:06] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:54:15] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:54:23] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:54:32] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:54:40] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:54:46] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:54:51] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:54:57] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:55:02] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:55:08] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:55:13] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:55:23] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:55:34] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:55:45] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:55:54] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:56:04] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:56:14] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:56:19] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:56:25] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:56:31] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:56:36] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:56:41] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:56:47] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:56:57] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:57:08] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:57:18] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:57:28] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:57:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:57:48] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:57:54] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:58:01] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:58:07] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:58:14] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:58:20] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:58:26] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:58:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:58:50] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:59:03] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:59:14] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:59:25] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:59:36] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:59:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:59:49] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [07:59:56] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:00:02] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:00:08] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:00:14] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:00:26] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:00:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:00:51] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:01:02] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:01:13] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:01:24] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:01:29] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:01:34] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:01:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:01:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:01:48] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:01:53] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:02:02] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:02:11] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:02:20] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:02:29] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:02:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:02:47] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:02:51] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:02:56] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:03:01] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:03:06] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:03:11] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:03:15] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:03:25] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:03:34] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:03:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:03:52] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:04:01] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:04:09] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:04:15] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:04:21] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:04:27] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:04:33] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:04:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:04:44] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:04:55] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:05:06] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:05:16] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:05:26] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:05:37] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:05:47] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:05:53] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:05:58] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:06:04] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:06:10] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:06:15] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:06:21] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:06:32] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:06:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:06:54] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:07:04] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:07:14] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:07:24] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:07:31] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:07:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:07:45] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:07:51] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:07:58] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:08:05] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:08:18] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:08:30] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:08:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:08:55] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:09:07] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:09:19] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:09:26] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:09:33] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:09:39] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:09:46] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:09:53] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:09:59] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:10:12] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:10:24] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:10:37] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:10:49] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:00] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:12] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:17] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:22] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:27] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:31] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:36] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:40] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:50] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:11:59] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:12:08] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:12:16] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:12:25] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:12:34] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:12:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:12:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:12:48] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:12:53] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:12:57] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:13:02] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:13:11] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:13:20] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:13:29] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:13:38] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:13:47] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:13:55] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:14:01] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:14:06] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:14:12] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:14:17] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:14:23] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:14:28] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:14:39] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:14:49] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:15:00] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:15:10] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:15:19] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:15:29] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:15:35] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:15:41] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:15:46] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:15:51] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:15:57] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:16:02] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:16:13] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:16:23] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:16:34] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:16:44] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:16:53] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:17:03] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:17:10] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:17:16] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:17:23] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:17:29] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:17:35] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:17:41] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:17:54] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:18:06] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:18:19] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:18:30] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:18:41] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:18:53] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:18:59] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:19:06] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:19:12] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:19:18] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:19:24] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:19:30] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:19:43] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:19:55] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:20:07] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:20:18] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:20:30] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/xgboost/training.py:200: UserWarning: [08:20:41] WARNING: /__w/xgboost/xgboost/src/learner.cc:782: 
+Parameters: { "use_label_encoder" } are not used.
+
+  bst.update(dtrain, iteration=i, fobj=obj)
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/home/infres/nnaranjo-25/miniconda3/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(

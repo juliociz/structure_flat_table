@@ -1,0 +1,180 @@
+==============================================
+=== SBATCH STARTED: PREPARE + BUILD GRAPH ====
+Hostname: nodecpu02
+Start time: Thu Jun 11 23:19:40 CEST 2026
+==============================================
+=== Environment check ===
+Python path: /home/infres/nnaranjo-25/miniconda3/envs/pyg/bin/python
+Python 3.10.20
+Torch: 2.2.0+cu121
+CUDA available: False
+==============================================
+Memory info:
+               total        used        free      shared  buff/cache   available
+Mem:           754Gi        27Gi       678Gi       4.8Mi        53Gi       727Gi
+Swap:           31Gi          0B        31Gi
+==============================================
+==============================================
+=== STEP 1: PREPARE ===
+Thu Jun 11 23:19:43 CEST 2026
+
+=== STEP 1: Loading raw parquet tables ===
+Loaded review:   (20862040, 7)
+Loaded product:  (506012, 6)
+Loaded customer: (1850193, 2)
+
+=== STEP 1.5: Temporal split ===
+Min ts: 1199145600000000
+Max ts: 1538092800000000
+Cutoff: 1402513920000000
+Total reviews: (20862040, 9)
+Past reviews: (6592542, 9)
+
+=== STEP 1.6: Creating churn labels ===
+
+=== STEP 2: Fixing category column ===
+Converted category list to string
+
+=== STEP 3: Encoding categorical columns ===
+
+=== STEP 4: Adding text-length features ===
+
+=== STEP 5: Computing user aggregates ===
+User stats shape: (1145797, 4)
+
+=== STEP 5.3: Recent activity features ===
+
+=== STEP 5.5: Recency features ===
+User recency sample:
+shape: (5, 3)
+┌─────────────┬──────────────────┬──────────────────────┐
+│ customer_id ┆ last_ts          ┆ time_since_last_user │
+│ ---         ┆ ---              ┆ ---                  │
+│ i64         ┆ i64              ┆ i64                  │
+╞═════════════╪══════════════════╪══════════════════════╡
+│ 0           ┆ 1400112000000000 ┆ 2401920000000        │
+│ 5           ┆ 1401494400000000 ┆ 1019520000000        │
+│ 6           ┆ 1381190400000000 ┆ 21323520000000       │
+│ 7           ┆ 1357948800000000 ┆ 44565120000000       │
+│ 8           ┆ 1373068800000000 ┆ 29445120000000       │
+└─────────────┴──────────────────┴──────────────────────┘
+Product recency sample:
+shape: (5, 3)
+┌────────────┬──────────────────┬─────────────────────────┐
+│ product_id ┆ last_ts          ┆ time_since_last_product │
+│ ---        ┆ ---              ┆ ---                     │
+│ i64        ┆ i64              ┆ i64                     │
+╞════════════╪══════════════════╪═════════════════════════╡
+│ 132135     ┆ 1398902400000000 ┆ 3611520000000           │
+│ 464823     ┆ 1401753600000000 ┆ 760320000000            │
+│ 200559     ┆ 1401580800000000 ┆ 933120000000            │
+│ 213275     ┆ 1391299200000000 ┆ 11214720000000          │
+│ 7622       ┆ 1399161600000000 ┆ 3352320000000           │
+└────────────┴──────────────────┴─────────────────────────┘
+
+=== STEP 6: Assigning review_id ===
+
+=== STEP 7: Saving node tables ===
+Users sample:
+shape: (3, 10)
+┌────────────┬────────────┬────────────┬───────────┬───┬───────────┬───────────┬───────────┬───────┐
+│ customer_i ┆ customer_n ┆ mean_ratin ┆ review_co ┆ … ┆ reviews_l ┆ reviews_l ┆ total_rev ┆ churn │
+│ d          ┆ ame        ┆ g          ┆ unt       ┆   ┆ ast_30d   ┆ ast_90d   ┆ iews      ┆ ---   │
+│ ---        ┆ ---        ┆ ---        ┆ ---       ┆   ┆ ---       ┆ ---       ┆ ---       ┆ i32   │
+│ i64        ┆ str        ┆ f32        ┆ u32       ┆   ┆ u32       ┆ u32       ┆ u32       ┆       │
+╞════════════╪════════════╪════════════╪═══════════╪═══╪═══════════╪═══════════╪═══════════╪═══════╡
+│ 0          ┆ TW Ervin   ┆ 4.571429   ┆ 14        ┆ … ┆ 2         ┆ 3         ┆ 14        ┆ 1     │
+│            ┆ II         ┆            ┆           ┆   ┆           ┆           ┆           ┆       │
+│ 1          ┆ Amazon     ┆ 0.0        ┆ 0         ┆ … ┆ 0         ┆ 0         ┆ 0         ┆ 1     │
+│            ┆ Customer   ┆            ┆           ┆   ┆           ┆           ┆           ┆       │
+│ 2          ┆ Tekla      ┆ 0.0        ┆ 0         ┆ … ┆ 0         ┆ 0         ┆ 0         ┆ 1     │
+│            ┆ Borner     ┆            ┆           ┆   ┆           ┆           ┆           ┆       │
+└────────────┴────────────┴────────────┴───────────┴───┴───────────┴───────────┴───────────┴───────┘
+Users saved: (1850193, 10)
+Products sample:
+shape: (3, 11)
+┌────────────┬───────┬─────────────┬──────────┬───┬─────────────┬─────────────┬────────────┬───────┐
+│ product_id ┆ price ┆ category_id ┆ brand_id ┆ … ┆ reviews_las ┆ reviews_las ┆ total_revi ┆ churn │
+│ ---        ┆ ---   ┆ ---         ┆ ---      ┆   ┆ t_30d       ┆ t_90d       ┆ ews        ┆ ---   │
+│ i64        ┆ f64   ┆ u32         ┆ u32      ┆   ┆ ---         ┆ ---         ┆ ---        ┆ i32   │
+│            ┆       ┆             ┆          ┆   ┆ u32         ┆ u32         ┆ u32        ┆       │
+╞════════════╪═══════╪═════════════╪══════════╪═══╪═════════════╪═════════════╪════════════╪═══════╡
+│ 0          ┆ 20.93 ┆ 1           ┆ 0        ┆ … ┆ 21          ┆ 72          ┆ 568        ┆ 0     │
+│ 1          ┆ 23.98 ┆ 3           ┆ 2        ┆ … ┆ 1           ┆ 1           ┆ 13         ┆ 0     │
+│ 2          ┆ 8.82  ┆ 5           ┆ 4        ┆ … ┆ 0           ┆ 2           ┆ 9          ┆ 0     │
+└────────────┴───────┴─────────────┴──────────┴───┴─────────────┴─────────────┴────────────┴───────┘
+Products saved: (506012, 11)
+Reviews sample:
+shape: (3, 8)
+┌───────────┬─────────────┬────────────┬────────┬──────────┬─────────────┬────────────┬────────────┐
+│ review_id ┆ customer_id ┆ product_id ┆ rating ┆ verified ┆ review_text ┆ summary_le ┆ dt         │
+│ ---       ┆ ---         ┆ ---        ┆ ---    ┆ ---      ┆ _length     ┆ ngth       ┆ ---        │
+│ u32       ┆ i64         ┆ i64        ┆ f32    ┆ bool     ┆ ---         ┆ ---        ┆ datetime[μ │
+│           ┆             ┆            ┆        ┆          ┆ u32         ┆ u32        ┆ s]         │
+╞═══════════╪═════════════╪════════════╪════════╪══════════╪═════════════╪════════════╪════════════╡
+│ 0         ┆ 0           ┆ 465326     ┆ 5.0    ┆ true     ┆ 593         ┆ 36         ┆ 2008-04-24 │
+│           ┆             ┆            ┆        ┆          ┆             ┆            ┆ 00:00:00   │
+│ 1         ┆ 0           ┆ 93869      ┆ 4.0    ┆ true     ┆ 485         ┆ 51         ┆ 2010-12-27 │
+│           ┆             ┆            ┆        ┆          ┆             ┆            ┆ 00:00:00   │
+│ 2         ┆ 0           ┆ 297923     ┆ 5.0    ┆ true     ┆ 441         ┆ 20         ┆ 2011-06-30 │
+│           ┆             ┆            ┆        ┆          ┆             ┆            ┆ 00:00:00   │
+└───────────┴─────────────┴────────────┴────────┴──────────┴─────────────┴────────────┴────────────┘
+Reviews saved: (6592542, 8)
+
+=== STEP 8: Saving edge tables ===
+Edge tables saved
+Edges debug:
+shape: (3, 2)
+┌─────────────┬───────────┐
+│ customer_id ┆ review_id │
+│ ---         ┆ ---       │
+│ i64         ┆ u32       │
+╞═════════════╪═══════════╡
+│ 0           ┆ 0         │
+│ 0           ┆ 1         │
+│ 0           ┆ 2         │
+└─────────────┴───────────┘
+shape: (3, 2)
+┌───────────┬────────────┐
+│ review_id ┆ product_id │
+│ ---       ┆ ---        │
+│ u32       ┆ i64        │
+╞═══════════╪════════════╡
+│ 0         ┆ 465326     │
+│ 1         ┆ 93869      │
+│ 2         ┆ 297923     │
+└───────────┴────────────┘
+
+=== STEP 9: Building JSON EDA report ===
+Report saved at: /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/prepare_amazon_gnn_report.json
+
+=== DATA PREPARATION COMPLETED ===
+=== FINISHED PREPARE ===
+Thu Jun 11 23:19:51 CEST 2026
+==============================================
+=== STEP 2: BUILD GRAPH ===
+Thu Jun 11 23:19:51 CEST 2026
+
+=== STEP 1: Loading data ===
+Loaded shapes: (1850193, 10) (506012, 11) (6592542, 8)
+
+=== STEP 2: Building features ===
+Feature shapes:
+ users: torch.Size([1850193, 6])
+ products: torch.Size([506012, 8])
+ reviews: torch.Size([6592542, 5])
+Normalization done
+
+=== STEP 3: Using precomputed churn ===
+
+=== STEP 5: Building edges ===
+
+ DONE
+Graph: /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/results/hetero_amazon.pt
+Report: /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/results/build_graph_report.json
+=== FINISHED BUILD GRAPH ===
+Thu Jun 11 23:19:57 CEST 2026
+==============================================
+=== JOB COMPLETED ===
+End time: Thu Jun 11 23:19:57 CEST 2026
+==============================================

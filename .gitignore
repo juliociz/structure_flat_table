@@ -193,3 +193,11 @@ cython_debug/
 notebooks/wandb/
 
 venvnatalia/
+
+# Ignore old notebooks
+notebooks/old/
+
+# Ignore heavy model file
+notebooks/cluster files/amazon_gnn_models/results/hetero_amazon.pt
+
+notebooks/cluster files/amazon_flat_models/catboost_info/

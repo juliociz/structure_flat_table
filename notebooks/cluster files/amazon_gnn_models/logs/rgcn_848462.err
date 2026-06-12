@@ -1,0 +1,56 @@
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_user.py", line 272, in <module>
+    train_rgcn_user_churn()
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_user.py", line 186, in train_rgcn_user_churn
+    out, num_users = model(sub)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_user.py", line 74, in forward
+    x = self.conv1(x, edge_index, edge_type).relu()
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch_geometric/nn/conv/rgcn_conv.py", line 254, in forward
+    out = self.propagate(edge_index, x=x_l,
+  File "/tmp/torch_geometric.nn.conv.rgcn_conv_RGCNConv_propagate_hn0_3ga5.py", line 179, in propagate
+    kwargs = self.collect(
+  File "/tmp/torch_geometric.nn.conv.rgcn_conv_RGCNConv_propagate_hn0_3ga5.py", line 92, in collect
+    x_j = self._index_select(x, edge_index_j)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch_geometric/nn/conv/message_passing.py", line 267, in _index_select
+    return self._index_select_safe(src, index)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch_geometric/nn/conv/message_passing.py", line 290, in _index_select_safe
+    raise e
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch_geometric/nn/conv/message_passing.py", line 271, in _index_select_safe
+    return src.index_select(self.node_dim, index)
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.29 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.53 GiB is free. Including non-PyTorch memory, this process has 14.36 GiB memory in use. Of the allocated memory 13.97 GiB is allocated by PyTorch, and 95.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_item.py", line 273, in <module>
+    train_rgcn_item_churn()
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_item.py", line 186, in train_rgcn_item_churn
+    out, num_users = model(sub)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/infres/nnaranjo-25/churn_project/amazon_gnn_models/src/train_rgcn_item.py", line 74, in forward
+    x = self.conv1(x, edge_index, edge_type).relu()
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch_geometric/nn/conv/rgcn_conv.py", line 254, in forward
+    out = self.propagate(edge_index, x=x_l,
+  File "/tmp/torch_geometric.nn.conv.rgcn_conv_RGCNConv_propagate_sz4_jgkl.py", line 179, in propagate
+    kwargs = self.collect(
+  File "/tmp/torch_geometric.nn.conv.rgcn_conv_RGCNConv_propagate_sz4_jgkl.py", line 92, in collect
+    x_j = self._index_select(x, edge_index_j)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch_geometric/nn/conv/message_passing.py", line 267, in _index_select
+    return self._index_select_safe(src, index)
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch_geometric/nn/conv/message_passing.py", line 290, in _index_select_safe
+    raise e
+  File "/home/infres/nnaranjo-25/miniconda3/envs/pyg/lib/python3.10/site-packages/torch_geometric/nn/conv/message_passing.py", line 271, in _index_select_safe
+    return src.index_select(self.node_dim, index)
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.29 GiB. GPU 0 has a total capacity of 15.89 GiB of which 1.55 GiB is free. Including non-PyTorch memory, this process has 14.34 GiB memory in use. Of the allocated memory 13.97 GiB is allocated by PyTorch, and 79.81 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

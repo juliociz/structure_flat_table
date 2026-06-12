@@ -1,0 +1,128 @@
+{
+    "dataset": {
+        "n_samples": 1145797,
+        "n_features": 14,
+        "positive_rate": 0.7336491542568186
+    },
+    "split": {
+        "train_size": 802057,
+        "val_size": 171870,
+        "test_size": 171870
+    },
+    "models": {
+        "RandomForest": {
+            "val": {
+                "AUROC": 0.7003541959269581,
+                "F1": 0.8544498593861901,
+                "Precision": 0.763593336330486,
+                "Recall": 0.9698476521297772,
+                "Accuracy": 0.7575900389829522,
+                "BalancedAccuracy": 0.5713864601387685
+            },
+            "confusion_matrix_val": [
+                [
+                    7916,
+                    37861
+                ],
+                [
+                    3802,
+                    122291
+                ]
+            ],
+            "best_params": {
+                "max_depth": 10,
+                "max_features": "sqrt",
+                "min_samples_leaf": 5,
+                "n_estimators": 400
+            }
+        },
+        "XGBoost": {
+            "val": {
+                "AUROC": 0.7029518127497141,
+                "F1": 0.8549756198303714,
+                "Precision": 0.7652484491509494,
+                "Recall": 0.9685390941606592,
+                "Accuracy": 0.7589398964333508,
+                "BalancedAccuracy": 0.5750684198767121
+            },
+            "confusion_matrix_val": [
+                [
+                    8313,
+                    37464
+                ],
+                [
+                    3967,
+                    122126
+                ]
+            ],
+            "best_params": {
+                "colsample_bytree": 0.8,
+                "learning_rate": 0.05,
+                "max_depth": 6,
+                "min_child_weight": 1,
+                "n_estimators": 200,
+                "subsample": 0.8
+            }
+        },
+        "LightGBM": {
+            "val": {
+                "AUROC": 0.702896312202083,
+                "F1": 0.8547314327321609,
+                "Precision": 0.765070094190047,
+                "Recall": 0.9681980760232527,
+                "Accuracy": 0.7585500669110374,
+                "BalancedAccuracy": 0.5746357704318373
+            },
+            "confusion_matrix_val": [
+                [
+                    8289,
+                    37488
+                ],
+                [
+                    4010,
+                    122083
+                ]
+            ],
+            "best_params": {
+                "learning_rate": 0.05,
+                "min_child_samples": 50,
+                "n_estimators": 200,
+                "num_leaves": 31,
+                "subsample": 0.8
+            }
+        },
+        "CatBoost": {
+            "val": {
+                "AUROC": 0.7030843373328746,
+                "F1": 0.8548899430474511,
+                "Precision": 0.7648145018434016,
+                "Recall": 0.9690149334221566,
+                "Accuracy": 0.7586547972304649,
+                "BalancedAccuracy": 0.5741157852990155
+            },
+            "confusion_matrix_val": [
+                [
+                    8204,
+                    37573
+                ],
+                [
+                    3907,
+                    122186
+                ]
+            ],
+            "best_params": {
+                "depth": 8,
+                "iterations": 300,
+                "learning_rate": 0.05
+            },
+            "test": {
+                "AUROC": 0.7024886568048436,
+                "F1": 0.8551267653921908,
+                "Precision": 0.765040594425074,
+                "Recall": 0.9692605399232307,
+                "Accuracy": 0.7590562634549368,
+                "BalancedAccuracy": 0.5746625999017613
+            }
+        }
+    }
+}

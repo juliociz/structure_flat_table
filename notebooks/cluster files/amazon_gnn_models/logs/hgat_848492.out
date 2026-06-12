@@ -1,0 +1,76 @@
+=== JOB START ===
+Fri Jun 12 00:35:57 CEST 2026
+Hostname: node47
+Python: /home/infres/nnaranjo-25/miniconda3/envs/pyg/bin/python
+Python 3.10.20
+=== GPU INFO ===
+Fri Jun 12 00:35:58 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.126.18             Driver Version: 580.126.18     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla P100-PCIE-16GB           Off |   00000000:03:00.0 Off |                    0 |
+| N/A   44C    P0             26W /  250W |       0MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+=== HGAT USER ===
+Using device: cuda
+Loading graph...
+Normalizing (train-only)...
+Normalization done.
+Training HGT (USER-CHURN)...
+[Epoch 1] Loss=0.3135 | Train AUC=0.6714 | Val AUC=0.6514
+[Epoch 2] Loss=0.3073 | Train AUC=0.6864 | Val AUC=0.6571
+[Epoch 3] Loss=0.3064 | Train AUC=0.6883 | Val AUC=0.6591
+[Epoch 4] Loss=0.3061 | Train AUC=0.6892 | Val AUC=0.6599
+[Epoch 5] Loss=0.3058 | Train AUC=0.6897 | Val AUC=0.6602
+[Epoch 6] Loss=0.3055 | Train AUC=0.6904 | Val AUC=0.6607
+[Epoch 7] Loss=0.3056 | Train AUC=0.6903 | Val AUC=0.6608
+[Epoch 8] Loss=0.3055 | Train AUC=0.6907 | Val AUC=0.6611
+[Epoch 9] Loss=0.3053 | Train AUC=0.6912 | Val AUC=0.6612
+[Epoch 10] Loss=0.3052 | Train AUC=0.6916 | Val AUC=0.6612
+[Epoch 11] Loss=0.3051 | Train AUC=0.6919 | Val AUC=0.6612
+[Epoch 12] Loss=0.3051 | Train AUC=0.6920 | Val AUC=0.6614
+[Epoch 13] Loss=0.3050 | Train AUC=0.6922 | Val AUC=0.6615
+[Epoch 14] Loss=0.3050 | Train AUC=0.6922 | Val AUC=0.6617
+[Epoch 15] Loss=0.3049 | Train AUC=0.6923 | Val AUC=0.6617
+
+HGT USER report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/hgt_user_churn_report.json
+Training completed.
+=== HGAT ITEM ===
+Using device: cuda
+Loading graph...
+Normalizing (train-only)...
+Normalization done.
+Training HGT (ITEM-CHURN)...
+[Epoch 1] Loss=0.4811 | Train AUC=0.7227 | Val AUC=0.7178
+[Epoch 2] Loss=0.4253 | Train AUC=0.7846 | Val AUC=0.7788
+[Epoch 3] Loss=0.4097 | Train AUC=0.8023 | Val AUC=0.8018
+[Epoch 4] Loss=0.4010 | Train AUC=0.8083 | Val AUC=0.8162
+[Epoch 5] Loss=0.3961 | Train AUC=0.8118 | Val AUC=0.8253
+[Epoch 6] Loss=0.3930 | Train AUC=0.8145 | Val AUC=0.8278
+[Epoch 7] Loss=0.3906 | Train AUC=0.8166 | Val AUC=0.8302
+[Epoch 8] Loss=0.3888 | Train AUC=0.8181 | Val AUC=0.8321
+[Epoch 9] Loss=0.3876 | Train AUC=0.8191 | Val AUC=0.8338
+[Epoch 10] Loss=0.3866 | Train AUC=0.8200 | Val AUC=0.8348
+[Epoch 11] Loss=0.3859 | Train AUC=0.8207 | Val AUC=0.8354
+[Epoch 12] Loss=0.3853 | Train AUC=0.8212 | Val AUC=0.8355
+[Epoch 13] Loss=0.3849 | Train AUC=0.8216 | Val AUC=0.8355
+[Epoch 14] Loss=0.3844 | Train AUC=0.8221 | Val AUC=0.8358
+[Epoch 15] Loss=0.3840 | Train AUC=0.8225 | Val AUC=0.8349
+
+HGT ITEM report saved to /home/infres/nnaranjo-25/churn_project/amazon_gnn_models/logs/hgt_item_churn_report.json
+Training completed.
+=== JOB END ===
+Fri Jun 12 00:42:19 CEST 2026
