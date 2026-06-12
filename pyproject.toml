@@ -1,0 +1,32 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "beyond_flat_tables"
+version = "0.0.1"
+description = "This project investigates relational machine learning, where data is distributed across multiple interlinked tables connected through primary\u2013foreign key relationships rather than a single flat feature matrix, and evaluates whether explicitly modeling this relational structure improves predictive performance compared to standard flat-table approaches; it compares methods ranging from classical tree-based models to modern graph neural networks within a relational deep learning framework that treats databases as heterogeneous graphs, using RelBench as a standardized benchmark providing datasets, tasks, and evaluation protocols to ensure consistent and reproducible empirical analysis."
+authors = [
+  { name = "Desire SOUSSOU |  Tong ZHENG | Sacha Ryszfeld | Natalia NARANJO R. | Jules CIZERON" },
+]
+license = { file = "LICENSE" }
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License"
+]
+requires-python = "~=3.11.0"
+
+
+[tool.ruff]
+line-length = 99
+src = ["beyond_flat_tables"]
+include = ["pyproject.toml", "beyond_flat_tables/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]  # Add import sorting
+
+[tool.ruff.lint.isort]
+known-first-party = ["beyond_flat_tables"]
+force-sort-within-sections = true
+
