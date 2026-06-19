@@ -1,0 +1,25 @@
+ipython
+jupyterlab
+loguru
+matplotlib
+notebook
+numpy
+pandas
+pip
+python-dotenv
+ruff
+scikit-learn
+tqdm
+typer
+seaborn
+scipy
+wandb
+relbench[full]
+xgboost
+lightgbm
+optuna
+torch
+torch_geometric
+pytorch-frame
+
+-e .
